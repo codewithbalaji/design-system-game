@@ -68,10 +68,13 @@ export function MiniScreen({
 export function HiddenPlaces({
   isNew,
   oldText = text.missed,
+  compact = false,
 }: {
   isNew: boolean;
   /** Says why a place still has the old color. */
   oldText?: string;
+  /** Side by side without explanations, for small pictures. */
+  compact?: boolean;
 }) {
   const { hover, email } = missedPlaces;
   const flag = (
@@ -86,13 +89,13 @@ export function HiddenPlaces({
   );
 
   return (
-    <div className={styles.places}>
+    <div className={cx(styles.places, compact && styles.compact)}>
       <div className={cx(styles.place, brandClass(isNew))} style={order(12)}>
         <div className={styles.placeHead}>
           <span className={styles.placeName}>{hover.name}</span>
           {flag}
         </div>
-        <p className={styles.note}>{hover.note}</p>
+        {!compact && <p className={styles.note}>{hover.note}</p>}
         <div className={styles.example}>
           <span className={cx(styles.button, styles.paint)}>
             {hover.button}
@@ -109,9 +112,9 @@ export function HiddenPlaces({
           <span className={styles.placeName}>{email.name}</span>
           {flag}
         </div>
-        <p className={styles.note}>{email.note}</p>
+        {!compact && <p className={styles.note}>{email.note}</p>}
         <div className={styles.example}>
-          <span>{email.subject}</span>
+          {!compact && <span>{email.subject}</span>}
           <span className={cx(styles.button, styles.paint)}>
             {email.button}
           </span>

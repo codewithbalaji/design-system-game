@@ -256,6 +256,26 @@ export const ruleQuestion = {
   },
 };
 
+export const comparisonText = {
+  before: {
+    scene: "Simulation: Save buttons before the design system",
+    description:
+      "Four pages, four different Save buttons. Blue, padding, corners and label all differ.",
+  },
+  after: {
+    scene: "Simulation: Save buttons with the design system",
+    description:
+      "Four pages share one button. The labels name the action: Save changes, Save profile, Save card and Save report.",
+  },
+};
+
+/** The shared button in the comparison. */
+export const sharedShape = {
+  blue: "medium",
+  padding: "medium",
+  corners: "soft",
+} as const;
+
 export const visualText = {
   pieces: [
     {

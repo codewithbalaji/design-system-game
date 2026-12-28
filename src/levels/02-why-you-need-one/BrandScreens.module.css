@@ -112,6 +112,10 @@
   gap: var(--plank-space-2);
 }
 
+.compact {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .place {
   gap: var(--plank-space-2);
   padding: var(--plank-space-2) var(--plank-space-4);
@@ -168,6 +172,15 @@
   inset-inline-end: 0.25rem;
   fill: var(--plank-color-bg);
   color: var(--plank-color-text);
+}
+
+.compact .place {
+  padding: var(--plank-space-2);
+}
+
+.compact .button {
+  padding-inline: var(--plank-space-2);
+  white-space: nowrap;
 }
 
 /* Token */

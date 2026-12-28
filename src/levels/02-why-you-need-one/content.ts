@@ -155,17 +155,34 @@ export const fixText = {
   },
 };
 
+export const comparisonText = {
+  before: {
+    scene: "Simulation: Plank before the token",
+    description:
+      "All 12 screens, the button hover color and the welcome email are orange. Each one stores its own color.",
+  },
+  after: {
+    scene: "Simulation: Plank with one token",
+    description:
+      "All 12 screens, the button hover color and the welcome email are blue. They all read one token.",
+  },
+};
+
+const LIBRARY_MEANING = "Library: ready-made parts from someone else.";
+
 export type SystemSize = "library" | "tokens" | "full";
 
 export const sizes: (Choice & { value: SystemSize; pieces: string[] })[] = [
   {
     value: "library",
     label: "An existing library, or simple styles",
+    description: LIBRARY_MEANING,
     pieces: ["Ready-made library"],
   },
   {
     value: "tokens",
     label: "A few tokens + an existing library",
+    description: LIBRARY_MEANING,
     pieces: ["Tokens", "Ready-made library"],
   },
   {

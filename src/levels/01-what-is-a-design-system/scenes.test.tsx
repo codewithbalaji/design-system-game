@@ -4,7 +4,7 @@ import { expect, it, vi } from "vitest";
 import { expectNoAxeViolations } from "@/test/axe";
 import { scenes } from "./scenes";
 
-const { Struggle, Fix, ConceptVisual } = scenes;
+const { Struggle, Fix, ConceptVisual, Before, After } = scenes;
 const pick = async (group: string, option: string) =>
   userEvent.click(
     within(screen.getByRole("radiogroup", { name: group })).getByRole("radio", {
@@ -91,5 +91,32 @@ it("Fix: decides three things once and updates all four buttons", async () => {
 
 it("shows the concept without accessibility problems", async () => {
   const { container } = render(<ConceptVisual />);
+  await expectNoAxeViolations(container);
+});
+
+it("Result: compares the Save buttons in labelled pictures nobody can operate", async () => {
+  if (!Before || !After) throw new Error("Before and After expected");
+  const { container } = render(
+    <>
+      <Before />
+      <After />
+    </>,
+  );
+  const [before, after] = screen.getAllByRole("figure", {
+    name: /^Simulation: /,
+  });
+  if (!before || !after) throw new Error("Two pictures expected");
+  for (const picture of [before, after])
+    expect(picture.querySelector("[data-simulation]")).toHaveAttribute("inert");
+  for (const label of ["Save", "Submit", "OK", "Done"])
+    expect(within(before).getByText(label)).toBeInTheDocument();
+  for (const label of [
+    "Save changes",
+    "Save profile",
+    "Save card",
+    "Save report",
+  ])
+    expect(within(after).getByText(label)).toBeInTheDocument();
+  expect(after.textContent?.match(/medium blue/g)).toHaveLength(4);
   await expectNoAxeViolations(container);
 });

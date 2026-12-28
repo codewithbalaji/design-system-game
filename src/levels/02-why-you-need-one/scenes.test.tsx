@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { GameProvider } from "@/game/state/GameContext";
@@ -9,12 +9,13 @@ import { screens } from "./content";
 import { clearHandEdits, saveHandEdits } from "./handEdits";
 import { scenes } from "./scenes";
 
-const { Struggle, Fix, ConceptVisual } = scenes;
+const { Struggle, Fix, ConceptVisual, Before, After } = scenes;
 const press = (name: string | RegExp) =>
   userEvent.click(screen.getByRole("button", { name }));
 const recolor = async (count: number) => {
-  for (const { name } of screens.slice(0, count))
-    await press(new RegExp(`^${name}`));
+  // One query for all screens. Finding each by name is slow on a busy machine.
+  for (const button of screen.getAllByRole("button").slice(0, count))
+    await userEvent.click(button);
 };
 
 afterEach(() => {
@@ -137,5 +138,26 @@ describe("Fix", () => {
 
 it("shows the concept without accessibility problems", async () => {
   const { container } = render(<ConceptVisual />);
+  await expectNoAxeViolations(container);
+});
+
+it("Result: compares every place with the color in labelled pictures nobody can operate", async () => {
+  if (!Before || !After) throw new Error("Before and After expected");
+  const { container } = render(
+    <>
+      <Before />
+      <After />
+    </>,
+  );
+  const [before, after] = screen.getAllByRole("figure", {
+    name: /^Simulation: /,
+  });
+  if (!before || !after) throw new Error("Two pictures expected");
+  for (const picture of [before, after])
+    expect(picture.querySelector("[data-simulation]")).toHaveAttribute("inert");
+  expect(within(before).getAllByText(/old color/)).toHaveLength(12);
+  expect(within(before).getAllByText("Still orange")).toHaveLength(2);
+  expect(within(after).getAllByText(/new color/)).toHaveLength(12);
+  expect(within(after).getAllByText("Updated")).toHaveLength(2);
   await expectNoAxeViolations(container);
 });
