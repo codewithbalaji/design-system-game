@@ -1,0 +1,20 @@
+.list {
+  display: grid;
+  gap: var(--ds-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.level,
+.text {
+  display: grid;
+  gap: var(--ds-space-2);
+  min-inline-size: 0;
+}
+
+.text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
