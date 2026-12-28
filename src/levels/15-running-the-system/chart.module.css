@@ -1,0 +1,124 @@
+.root {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-3);
+  padding: var(--ds-space-4);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-color-surface);
+}
+
+.title {
+  font-size: var(--ds-text-md);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-1) var(--ds-space-6);
+  list-style: none;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+}
+
+.readout {
+  font-weight: var(--ds-weight-strong);
+}
+
+.plot {
+  inline-size: 100%;
+  max-inline-size: 30rem;
+}
+
+.plot text {
+  fill: var(--ds-color-text-muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.plot .end {
+  fill: var(--ds-color-text);
+  font-weight: var(--ds-weight-strong);
+}
+
+.grid {
+  stroke: var(--ds-color-border-subtle);
+}
+
+.crosshair {
+  stroke: var(--ds-color-border);
+}
+
+.adoption,
+.trust {
+  fill: none;
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.adoption {
+  stroke: var(--chart-adoption);
+}
+
+.trust {
+  stroke: var(--chart-trust);
+  stroke-dasharray: 6 3;
+}
+
+.adoptionMark,
+.trustMark {
+  stroke: var(--ds-color-surface);
+  stroke-width: 2px;
+}
+
+.adoptionMark {
+  fill: var(--chart-adoption);
+}
+
+.trustMark {
+  fill: var(--chart-trust);
+}
+
+.target {
+  fill: transparent;
+}
+
+.axis {
+  max-inline-size: 30rem;
+  margin-block-start: calc(-1 * var(--ds-space-3));
+  color: var(--ds-color-text-muted);
+  font-size: var(--ds-text-sm);
+  text-align: center;
+}
+
+.table {
+  max-inline-size: 30rem;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.table :is(th, td) {
+  padding: var(--ds-space-1) var(--ds-space-2);
+  border-block-end: 1px solid var(--ds-color-border-subtle);
+  text-align: end;
+}
+
+.table :is(th, td):first-child {
+  text-align: start;
+}
+
+.table tbody th {
+  font-weight: var(--ds-weight-regular);
+}
+
+.hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

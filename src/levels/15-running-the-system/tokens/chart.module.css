@@ -1,0 +1,8 @@
+/*
+ * Two line colors for this chart. Checked for color blindness and contrast on
+ * the shell surface. The lines also differ in dash and marker shape.
+ */
+.colors {
+  --chart-adoption: light-dark(#d81b60, #ff2e7e);
+  --chart-trust: light-dark(#2563eb, #4a9ae6);
+}
