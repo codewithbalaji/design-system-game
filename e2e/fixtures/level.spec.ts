@@ -26,7 +26,7 @@ test("a level runs through all five phases, and each phase is accessible", async
 }) => {
   const errors = trackErrors(page);
   await page.goto("/");
-  await page.getByRole("link", { name: "Start", exact: true }).click();
+  await page.getByRole("link", { name: "Start level 1" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "Test level one",
   );
@@ -90,7 +90,7 @@ test("a refresh resumes the phase and keeps mistakes and the hint flag", async (
   });
 
   await page.goto("/");
-  await page.getByRole("link", { name: "Continue", exact: true }).click();
+  await page.getByRole("link", { name: "Continue with level 1" }).click();
   await answerFix(page, "Change the shared value");
   await page.reload();
   await expect(stars(page, 2)).toBeAttached();
@@ -134,7 +134,7 @@ test("a level can be finished with the keyboard only", async ({ page }) => {
     await page.keyboard.press(role === "radio" ? "Space" : "Enter");
   };
   await page.goto("/");
-  await press("Start", "link");
+  await press("Start level 1", "link");
   await press("Take a look");
   await press("Turn on");
   await press("Continue");

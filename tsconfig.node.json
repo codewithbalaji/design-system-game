@@ -7,14 +7,17 @@
     "moduleResolution": "bundler",
     "moduleDetection": "force",
     "verbatimModuleSyntax": true,
-    "types": ["node"],
+    "types": ["node", "vite/client"],
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "erasableSyntaxOnly": true,
     "skipLibCheck": true,
-    "noEmit": true
+    "noEmit": true,
+    // The end-to-end tests read answers from the content files of the levels.
+    "jsx": "react-jsx",
+    "paths": { "@/*": ["./src/*"] }
   },
   "include": [
     "vite.config.ts",

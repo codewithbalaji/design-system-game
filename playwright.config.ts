@@ -27,6 +27,17 @@ export default defineConfig({
       testMatch: "game/**/*.spec.ts",
       use: { baseURL: GAME, viewport: phone },
     },
+    // Every state of every level. Two combinations cover both widths and both themes.
+    {
+      name: "levels-phone-light",
+      testMatch: "health/**/*.spec.ts",
+      use: { baseURL: GAME, viewport: phone, colorScheme: "light" },
+    },
+    {
+      name: "levels-desktop-dark",
+      testMatch: "health/**/*.spec.ts",
+      use: { baseURL: GAME, viewport: desktop, colorScheme: "dark" },
+    },
   ],
   webServer: [
     {
