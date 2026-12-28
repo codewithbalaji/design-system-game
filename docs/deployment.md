@@ -58,7 +58,7 @@ Once the site has run on HTTPS for a while, turn on HSTS in Cloudflare. It isn't
 `style-src-elem` allows inline `<style>` elements, because the Radix components add one to stop the page from scrolling behind a modal. Its contents depend on the scrollbar width, so a fixed hash doesn't work.
 `src/app/noEval.ts` stops Zod from testing for `eval`, which the policy would report as an error.
 
-**Caching.** Files in `/assets` have a hash in their name and are kept for a year. The rest is checked on every visit, so a new version shows at the next page load.
+**Caching.** Files in `/assets` are kept for an hour. They have a hash in their name, but a missing file is answered with `index.html`, so a longer time could leave a broken file in someone's browser after a new version or a rollback. The rest is checked on every visit, so a new version shows at the next page load.
 
 Another host works too, if it serves `index.html` for unknown paths and sends the same headers.
 
