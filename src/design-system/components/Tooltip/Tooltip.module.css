@@ -1,0 +1,18 @@
+/* Inverted, so it stands apart from every surface below it. */
+.root {
+  z-index: 30;
+  max-inline-size: min(18rem, calc(100vw - 2 * var(--ds-space-2)));
+  padding: var(--ds-space-2) var(--ds-space-3);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-color-text);
+  color: var(--ds-color-bg);
+  font-size: var(--ds-text-sm);
+  overflow-wrap: break-word;
+  animation: fade var(--ds-duration-fast) var(--ds-ease);
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
