@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-fixtures
+storybook-static
+playwright-report
+test-results
+coverage
+*.tsbuildinfo
+*.local
+.DS_Store
