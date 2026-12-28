@@ -6,8 +6,11 @@ import { ELEMENTS, preview, struggle } from "./content";
 import { scenes } from "./scenes";
 
 const { Struggle, Fix, ConceptVisual, Before, After } = scenes;
-const press = (name: string | RegExp) =>
-  userEvent.click(screen.getByRole("button", { name }));
+/** Pressing a button may move focus, but must never lose it. */
+async function press(name: string | RegExp) {
+  await userEvent.click(screen.getByRole("button", { name }));
+  expect(document.body).not.toHaveFocus();
+}
 const pick = (name: string | RegExp) =>
   userEvent.click(screen.getByRole("radio", { name }));
 const plank = () => screen.getByRole("figure");
@@ -44,6 +47,7 @@ it("Struggle: colors that repair dark mode break light mode", async () => {
   expect(onComplete).toHaveBeenCalledOnce();
 });
 
+// Plays every part in a row, which can take longer than the default 5 seconds.
 it("Fix: reconnects five elements, repairs the status and picks a name", async () => {
   const onMistake = vi.fn();
   const onComplete = vi.fn();
@@ -94,7 +98,7 @@ it("Fix: reconnects five elements, repairs the status and picks a name", async (
   await press("Continue");
   expect(onComplete).toHaveBeenCalledOnce();
   expect(onMistake).toHaveBeenCalledTimes(3);
-});
+}, 20_000);
 
 it("Fix: both modes pass once every token is right", async () => {
   render(<Fix onMistake={vi.fn()} onComplete={vi.fn()} />);

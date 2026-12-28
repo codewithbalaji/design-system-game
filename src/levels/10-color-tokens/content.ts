@@ -191,7 +191,7 @@ interface StruggleStep {
 
 export const struggle = {
   intro:
-    "Dark mode is on, and some text is hard to read. Pick a new color for each part.",
+    "Dark mode is on, and some text is hard to read. Pick a new color for each part. Contrast compares two colors. 1:1 is invisible, and higher is easier to read.",
   steps: [
     {
       element: "title",
