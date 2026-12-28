@@ -90,3 +90,13 @@ test("the test levels are not in the build", () => {
   expect(assets.length).toBeGreaterThan(0);
   expect(code).not.toContain("Test level one");
 });
+
+test("the saved theme applies before the game script runs", async ({
+  page,
+}) => {
+  await page.goto("/settings");
+  await page.getByRole("radio", { name: "Dark" }).click();
+  await page.route("**/assets/*.js", (route) => route.abort());
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+});

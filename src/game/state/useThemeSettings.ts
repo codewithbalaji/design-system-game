@@ -6,8 +6,8 @@ export function useThemeSettings({
   theme,
   reducedMotion,
 }: Pick<Settings, "theme" | "reducedMotion">): void {
-  // A layout effect runs before the browser paints, so the saved theme does
-  // not flash.
+  // public/theme-init.js sets the saved theme before the first paint. This
+  // keeps the attributes right from then on.
   useLayoutEffect(() => {
     const root = document.documentElement;
     setOrRemove(root, "data-theme", theme);
