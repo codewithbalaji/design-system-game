@@ -83,6 +83,11 @@ export function ResultPhase({
       <CodePanel samples={content.code} />
       {!next && <p>{text.last}</p>}
       <div className={styles.actions}>
+        {!next && (
+          <ButtonLink variant="primary" to="/finish" onClick={onLeave}>
+            {text.finish}
+          </ButtonLink>
+        )}
         {next && (
           <ButtonLink
             variant="primary"
@@ -92,11 +97,7 @@ export function ResultPhase({
             {text.next(next.content.title)}
           </ButtonLink>
         )}
-        <ButtonLink
-          variant={next ? "secondary" : "primary"}
-          to="/levels"
-          onClick={onLeave}
-        >
+        <ButtonLink to="/levels" onClick={onLeave}>
           {shellText.backToLevels}
         </ButtonLink>
         <Button onClick={() => onReplay("brief")}>{text.playAgain}</Button>

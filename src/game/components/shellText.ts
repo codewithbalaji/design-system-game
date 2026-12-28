@@ -52,6 +52,7 @@ export const shellText = {
     takeaway: "Remember this",
     next: (title: string) => `Next level: ${title}`,
     last: "That was the last level.",
+    finish: "See how Plank turned out",
     playAgain: "Play again",
     playFixAgain: "Play the fix again",
   },

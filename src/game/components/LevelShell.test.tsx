@@ -244,6 +244,9 @@ describe("LevelShell", () => {
     await user.click(await button("Answer right"));
     expect(screen.getByText("That was the last level.")).toBeVisible();
     expect(screen.queryByRole("link", { name: /Next/ })).toBeNull();
+    expect(
+      screen.getByRole("link", { name: "See how Plank turned out" }),
+    ).toHaveAttribute("href", "/finish");
   });
 
   it("uses the level's own comparison", async () => {
