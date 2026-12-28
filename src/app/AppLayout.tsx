@@ -39,23 +39,20 @@ export function AppLayout() {
 function SaveNotice() {
   const { notice, dismissNotice } = useGame();
   const { notices } = appText;
+  // The dismiss button disappears, so focus moves on to the page.
+  const dismiss = () => {
+    dismissNotice();
+    document.getElementById("main")?.focus();
+  };
   return (
     <div role="status" className={styles.notice}>
       {notice === "storage-unavailable" && (
-        <Banner
-          tone="warning"
-          title={notices.storageTitle}
-          onDismiss={dismissNotice}
-        >
+        <Banner tone="warning" title={notices.storageTitle} onDismiss={dismiss}>
           {notices.storage}
         </Banner>
       )}
       {notice === "save-corrupt" && (
-        <Banner
-          tone="warning"
-          title={notices.corruptTitle}
-          onDismiss={dismissNotice}
-        >
+        <Banner tone="warning" title={notices.corruptTitle} onDismiss={dismiss}>
           {notices.corrupt}
         </Banner>
       )}
