@@ -24,7 +24,21 @@ const levelName = (value: string) =>
 
 export function SortParts({ onMistake, onSolved }: SortPartsProps) {
   const [tags, setTags] = useState<Partial<Record<string, string>>>({});
-  const tagOf = (id: string) => tags[id] ?? text.notSorted;
+  const [tried, setTried] = useState<{ id: string; level: string } | null>(
+    null,
+  );
+  const wrongLevel = (id: string) => tried?.id === id && tried.level;
+  const tagOf = (id: string) => {
+    const wrong = wrongLevel(id);
+    return wrong ? text.wrongTag(wrong) : (tags[id] ?? text.notSorted);
+  };
+
+  // The level the player tried stays on the part until the next try.
+  function check(id: string, group: string) {
+    const feedback = checkSort(id, group);
+    setTried(feedback.correct ? null : { id, level: levelName(group) });
+    return feedback;
+  }
 
   return (
     <SceneLayout
@@ -41,7 +55,13 @@ export function SortParts({ onMistake, onSolved }: SortPartsProps) {
               <div key={item.id} className={styles.card}>
                 <div className={styles.caption}>
                   <span>{item.label}</span>
-                  <span className={cx(styles.tag, tags[item.id] && styles.on)}>
+                  <span
+                    className={cx(
+                      styles.tag,
+                      tags[item.id] && styles.on,
+                      wrongLevel(item.id) && styles.wrong,
+                    )}
+                  >
                     {tagOf(item.id)}
                   </span>
                 </div>
@@ -56,7 +76,7 @@ export function SortParts({ onMistake, onSolved }: SortPartsProps) {
           legend={text.legend}
           items={sortItems}
           groups={sortGroups}
-          check={checkSort}
+          check={check}
           onMistake={onMistake}
           onPlaced={(id, group) =>
             setTags((all) => ({ ...all, [id]: levelName(group) }))

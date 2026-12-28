@@ -43,6 +43,12 @@
   font-weight: 600;
 }
 
+.wrong {
+  border: 2px dashed var(--plank-color-danger);
+  color: var(--plank-color-danger);
+  font-weight: 600;
+}
+
 .comment {
   display: flex;
   align-items: center;

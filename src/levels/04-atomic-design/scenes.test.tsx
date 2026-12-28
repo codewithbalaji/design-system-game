@@ -108,6 +108,7 @@ it("Fix: builds, edits and sorts, and counts mistakes", async () => {
   await placeIn("Page");
   expect(screen.getByText(sortRules.avatar.wrong.page ?? "")).toBeVisible();
   expect(onMistake).toHaveBeenCalledTimes(2);
+  expect(screen.getByText("Page?")).toBeInTheDocument();
   await press(/^Avatar/); // Unselect, so the loop below starts clean.
 
   for (const item of sortItems) {
@@ -119,6 +120,7 @@ it("Fix: builds, edits and sorts, and counts mistakes", async () => {
     if (item.id === "commentBox")
       expect(screen.getByText(/^Fair choice/)).toBeVisible();
   }
+  expect(screen.queryByText("Page?")).toBeNull();
   await expectNoAxeViolations(container);
   expect(onMistake).toHaveBeenCalledTimes(2);
   await press("Continue");

@@ -290,7 +290,7 @@ export const styleOptions: { value: ButtonStyle; label: string }[] = [
 
 export const editText = {
   instructions:
-    "All five pages now use the same Button atom. It is hard to see, so choose a better look. Any choice works.",
+    "Someone changed the Button atom to gray, and all five pages followed. Choose a better look. Any choice works.",
   legend: "How should the Button look?",
   save: "Save the Button atom",
   atom: "The Button atom",
@@ -406,6 +406,7 @@ export const sortText = {
   legend: "Where does each part belong?",
   sceneLabel: "Simulation: four parts of Plank",
   notSorted: "Not sorted yet",
+  wrongTag: (level: string) => `${level}?`,
   describe: (tags: string[]) => `Four parts of Plank. ${tags.join(". ")}.`,
   comment: "Can we move the date?",
   commentAuthor: "Asha",
