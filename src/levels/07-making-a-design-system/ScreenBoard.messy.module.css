@@ -1,0 +1,86 @@
+/* The accidental styles of the old Plank screens. */
+.style1 > :first-child {
+  background: #1e3a8a;
+}
+
+.style1 > :last-child {
+  border-radius: 999px;
+  background: #1d4ed8;
+}
+
+.style2 > :first-child {
+  background: #7c3aed;
+}
+
+.style2 > :last-child {
+  inline-size: 70px;
+  background: #7c3aed;
+}
+
+.style3 > :first-child {
+  background: #0ea5e9;
+}
+
+.style3 > :last-child {
+  margin-inline-start: 50px;
+  border: 2px solid #0ea5e9;
+  background: #ffffff;
+}
+
+.style4 > :first-child {
+  background: #d1d5db;
+}
+
+.style4 > :last-child {
+  block-size: 24px;
+  border-radius: 9px;
+  background: #0000ff;
+}
+
+.style5 > :first-child {
+  background: #166534;
+}
+
+.style5 > :last-child {
+  inline-size: 86px;
+  background: #16a34a;
+}
+
+.style6 > :first-child {
+  background: #a16207;
+}
+
+.style6 > :last-child {
+  border-radius: 6px;
+  background: #ca8a04;
+}
+
+/* The layout fell apart. */
+.broken[aria-hidden] {
+  background: repeating-linear-gradient(
+    135deg,
+    #fef2f2 0 9px,
+    #fecaca 9px 18px
+  );
+}
+
+.broken > :nth-child(2) {
+  inline-size: 140%;
+  transform: rotate(9deg);
+}
+
+.broken > :nth-child(3) {
+  transform: translate(55px, 14px) rotate(-14deg);
+}
+
+.broken > :last-child {
+  transform: translate(-20px, 9px) rotate(-7deg);
+}
+
+/* New parts that are too big for the place they are used in. */
+.guessed > :last-child {
+  inline-size: 78%;
+  block-size: 40px;
+  border-radius: 20px 0;
+  background: #db2777;
+}

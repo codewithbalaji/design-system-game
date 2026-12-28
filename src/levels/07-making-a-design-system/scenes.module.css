@@ -1,0 +1,79 @@
+.stack,
+.timeline,
+.events {
+  display: grid;
+  gap: var(--ds-space-4);
+}
+
+.timeline {
+  padding: var(--ds-space-4);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-color-surface);
+  gap: var(--ds-space-2);
+}
+
+.timelineTitle {
+  font-size: var(--ds-text-md);
+}
+
+.muted {
+  color: var(--ds-color-text-muted);
+}
+
+.events {
+  list-style: none;
+}
+
+.event {
+  display: grid;
+  padding-inline-start: var(--ds-space-4);
+  border-inline-start: var(--ds-space-1) solid var(--ds-color-border);
+}
+
+.when {
+  color: var(--ds-color-text-muted);
+  font-size: var(--ds-text-sm);
+}
+
+/* Concept */
+.paths {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  gap: var(--ds-space-4);
+}
+
+.path {
+  display: grid;
+  align-content: start;
+  gap: var(--ds-space-4);
+}
+
+.pathTitle {
+  font-size: var(--ds-text-lg);
+}
+
+.pathSteps {
+  display: grid;
+  gap: var(--ds-space-1);
+  list-style: none;
+}
+
+.pathStep {
+  display: grid;
+  justify-items: center;
+  gap: var(--ds-space-1);
+}
+
+.pathText {
+  inline-size: 100%;
+  padding: var(--ds-space-2) var(--ds-space-3);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-color-surface-sunken);
+  text-align: center;
+}
+
+.pathStep:first-child .pathText {
+  background: var(--ds-color-text);
+  color: var(--ds-color-bg);
+  font-weight: var(--ds-weight-strong);
+}
