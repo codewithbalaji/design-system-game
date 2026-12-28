@@ -1,0 +1,121 @@
+.home {
+  display: grid;
+  gap: var(--ds-space-8);
+}
+
+@media (width >= 900px) {
+  .home {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    gap: var(--ds-space-12);
+    padding-block-start: var(--ds-space-8);
+  }
+}
+
+.pitch,
+.preview,
+.message,
+.crash,
+.settings {
+  display: grid;
+  justify-items: start;
+  gap: var(--ds-space-4);
+}
+
+.preview,
+.settings {
+  justify-items: stretch;
+}
+
+.pitch {
+  gap: var(--ds-space-6);
+}
+
+.gameTitle {
+  font-size: var(--ds-text-2xl);
+}
+
+.lead {
+  max-width: 36ch;
+  font-size: var(--ds-text-lg);
+}
+
+.preview h2 {
+  font-size: var(--ds-text-md);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-4);
+}
+
+.chapter {
+  display: grid;
+  gap: var(--ds-space-2);
+  margin-block-start: var(--ds-space-8);
+}
+
+.levelList {
+  display: grid;
+  gap: var(--ds-space-3);
+  margin-block-start: var(--ds-space-2);
+  list-style: none;
+}
+
+.levelRow {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-2) var(--ds-space-4);
+  min-height: var(--ds-touch-target);
+  padding: var(--ds-space-4);
+  background: var(--ds-color-surface);
+  border: var(--ds-border-width) solid var(--ds-color-edge);
+  border-radius: var(--ds-radius-md);
+  box-shadow: 0 var(--ds-edge) 0 var(--ds-color-edge);
+}
+
+.levelRow[data-locked] {
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--ds-color-border);
+  box-shadow: none;
+}
+
+.levelTitle {
+  flex: 1 1 16rem;
+  color: var(--ds-color-text);
+  font-weight: var(--ds-weight-strong);
+}
+
+/* The whole row opens the level. */
+.levelTitle:is(a)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.muted {
+  color: var(--ds-color-text-muted);
+  font-size: var(--ds-text-sm);
+}
+
+.empty {
+  margin-block-start: var(--ds-space-4);
+}
+
+.settings {
+  max-width: 32rem;
+  gap: var(--ds-space-8);
+}
+
+.message {
+  padding-block: var(--ds-space-8);
+}
+
+.crash {
+  padding: var(--ds-space-12) var(--ds-gutter);
+}
