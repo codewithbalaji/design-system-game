@@ -1,0 +1,16 @@
+/* Fixed sizes that ignore what the person set in their browser. */
+.card {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.text {
+  font-size: 16px;
+}
