@@ -66,6 +66,15 @@ export function ResultPhase({
           >
             <h3 id={`${id}-takeaway`}>{text.takeaway}</h3>
             <p className={styles.large}>{content.takeaway}</p>
+            {content.handbook[0] && (
+              <ButtonLink
+                variant="ghost"
+                size="sm"
+                to={`/handbook#${content.handbook[0]}`}
+              >
+                {text.handbook}
+              </ButtonLink>
+            )}
           </Card>
           <RecallQuestion recall={content.recall} />
         </div>

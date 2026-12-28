@@ -53,6 +53,7 @@ export const shellText = {
     next: (title: string) => `Next level: ${title}`,
     last: "That was the last level.",
     finish: "See how Plank turned out",
+    handbook: "Read more in the Handbook",
     playAgain: "Play again",
     playFixAgain: "Play the fix again",
   },
