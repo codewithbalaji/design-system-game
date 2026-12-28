@@ -1,0 +1,18 @@
+.root {
+  border-radius: var(--ds-radius-sm);
+  color: var(--ds-color-text);
+  font-weight: var(--ds-weight-strong);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+@media (hover: hover) {
+  .root:hover {
+    text-decoration-thickness: 4px;
+  }
+}
+
+.root:active {
+  background: var(--ds-color-surface-sunken);
+}
