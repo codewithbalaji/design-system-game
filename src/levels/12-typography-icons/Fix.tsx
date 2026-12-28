@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/design-system/components";
 import { SceneLayout } from "@/game/components/SceneLayout";
 import {
@@ -26,7 +26,7 @@ import {
 import { BUTTON_ICONS, IconScene, ReaderScene } from "./IconScenes";
 import { checkIcon, checkName, checkReading, checkSize } from "./logic";
 import styles from "./Fix.module.css";
-import { ReadingScene, SizesScene, type Assigned } from "./TextScenes";
+import { SizesScene, WideReadingScene, type Assigned } from "./TextScenes";
 
 interface PartProps {
   onMistake: () => void;
@@ -71,7 +71,7 @@ function ReadingPart({ onMistake, onSolved }: PartProps) {
   return (
     <SceneLayout
       instructions={<p>{text.reading.intro}</p>}
-      scene={<ReadingScene settings={settings} />}
+      scene={<WideReadingScene settings={settings} />}
       controls={
         <>
           {READING_CONTROLS.map(({ id, ...control }) => (
@@ -125,12 +125,26 @@ function SizesPart({ onMistake, onSolved }: PartProps) {
 function IconsPart({ onMistake, onSolved }: PartProps) {
   const [index, setIndex] = useState(0);
   const [answer, setAnswer] = useState<IconAnswer | null>(null);
+  const progress = useRef<HTMLParagraphElement>(null);
   const question = ICON_QUESTIONS[index];
+
+  // The new question replaces the button that had focus.
+  useEffect(() => {
+    if (index > 0) progress.current?.focus();
+  }, [index]);
+
   if (!question) return null;
 
   return (
     <SceneLayout
-      instructions={<p>{question.intro}</p>}
+      instructions={
+        <>
+          <p ref={progress} tabIndex={-1} className={styles.progress}>
+            {text.icons.progress(index + 1, ICON_QUESTIONS.length)}
+          </p>
+          <p>{question.intro}</p>
+        </>
+      }
       scene={<IconScene question={question.id} answer={answer} />}
       controls={
         <ChooseOne

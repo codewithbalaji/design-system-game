@@ -129,6 +129,14 @@ export const reading = {
   text: "The move starts on Monday, when Asha packs the meeting rooms and Leo puts a label on every box. Desks leave on Tuesday, but the screens stay one day longer, because Yuki needs them for a demo on Wednesday morning. They leave right after the demo, together with the printers. Chairs and plants follow on Thursday, and Tomas brings the keys back on Friday. If your box has no label by Monday evening, it stays here.",
 };
 
+export const widePage = {
+  /** px. Wide enough to tell every line length apart. */
+  width: 800,
+  summary: (size: number, lineLength: number) =>
+    `Wide screen: ${size}px text, up to ${lineLength} characters per line`,
+  note: "The page is shown smaller here when it doesn't fit.",
+};
+
 export const struggle = {
   intro: "Read the page and find the answer. Take the time you need.",
   legend: "When do the screens leave?",
@@ -142,9 +150,9 @@ export const struggle = {
   correct:
     "They leave after the demo on Wednesday. It took some work to find that.",
   wrong:
-    "That is the day for something else. With lines this tight and long, it is easy to land on the wrong one.",
+    "That is the day for something else. With text this small and tight, it is easy to land on the wrong line.",
   after:
-    "Here is the same text with bigger letters, more space between the lines and shorter lines. Find the screens again.",
+    "Here is the same text with bigger letters, more space between the lines and no very long lines. Find the screens again.",
   finish: "Finish",
 };
 
@@ -157,12 +165,15 @@ export const fix = {
   },
   reading: {
     intro:
-      "Choose settings for the text and its heading. On a small screen lines are short anyway, so the line length matters most on wide screens.",
+      "Choose settings for the text and its heading. You see the page as on a wide screen, where long lines are a problem.",
   },
   sizes: {
     intro:
       "Nine text sizes appear in Plank. Give each one a role, so four remain.",
     legend: "Which role does each size belong to?",
+  },
+  icons: {
+    progress: (current: number, total: number) => `Icon ${current} of ${total}`,
   },
   names: {
     intro:

@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { Plank } from "@/plank/Plank";
 import {
   FOUND_SIZES,
@@ -5,6 +6,7 @@ import {
   reading,
   ROLES,
   sizes as text,
+  widePage,
   type ReadingSettings,
   type RoleId,
 } from "./content";
@@ -40,6 +42,52 @@ export function ReadingScene({ settings }: { settings: ReadingSettings }) {
         {reading.text}
       </p>
     </Plank>
+  );
+}
+
+/**
+ * The page at a fixed width, drawn smaller when there is less room. Long lines
+ * would otherwise wrap on a phone, and the setting would change nothing.
+ */
+export function WideReadingScene({ settings }: { settings: ReadingSettings }) {
+  const room = useRef<HTMLDivElement>(null);
+  const page = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+  const [height, setHeight] = useState<number>();
+
+  useEffect(() => {
+    const outer = room.current;
+    const inner = page.current;
+    if (!outer || !inner) return;
+    const observer = new ResizeObserver(() => {
+      setScale(Math.min(1, outer.clientWidth / widePage.width));
+      setHeight(inner.offsetHeight);
+    });
+    observer.observe(outer);
+    observer.observe(inner);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div className={styles.wide}>
+      <p className={styles.summary}>
+        {widePage.summary(settings.size, settings.lineLength)}
+      </p>
+      <div
+        ref={room}
+        className={styles.room}
+        style={{ blockSize: height && height * scale }}
+      >
+        <div
+          ref={page}
+          className={styles.page}
+          style={{ inlineSize: px(widePage.width), scale }}
+        >
+          <ReadingScene settings={settings} />
+        </div>
+      </div>
+      <p className={styles.note}>{widePage.note}</p>
+    </div>
   );
 }
 

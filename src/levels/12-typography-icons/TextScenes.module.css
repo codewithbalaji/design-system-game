@@ -1,3 +1,26 @@
+.wide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-2);
+}
+
+.summary {
+  font-weight: var(--ds-weight-strong);
+}
+
+.note {
+  color: var(--ds-color-text-muted);
+  font-size: var(--ds-text-sm);
+}
+
+.room {
+  overflow: clip;
+}
+
+.page {
+  transform-origin: 0 0;
+}
+
 .comparison {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -10,7 +33,9 @@
   border-radius: var(--plank-radius);
 }
 
+/* Always at least two lines, or its line height would not show. */
 .heading {
+  max-inline-size: 24em;
   margin-block-end: var(--plank-space-4);
   font-size: var(--plank-text-heading);
   font-weight: 600;

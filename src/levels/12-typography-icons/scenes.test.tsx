@@ -14,8 +14,11 @@ import {
 import { scenes } from "./scenes";
 
 const { Struggle, Fix, ConceptVisual, Before, After } = scenes;
-const press = (name: string | RegExp) =>
-  userEvent.click(screen.getByRole("button", { name }));
+/** Pressing a button may move focus, but must never lose it. */
+async function press(name: string | RegExp) {
+  await userEvent.click(screen.getByRole("button", { name }));
+  expect(document.body).not.toHaveFocus();
+}
 const pick = (name: string | RegExp) =>
   userEvent.click(screen.getByRole("radio", { name }));
 function setReading(id: keyof ReadingSettings, value: number) {
@@ -44,6 +47,7 @@ it("Struggle: find the answer, then see the same text with good settings", async
   expect(onComplete).toHaveBeenCalledOnce();
 });
 
+// Plays every part in a row, which can take longer than the default 5 seconds.
 it("Fix: text settings, four sizes, icon meanings and names", async () => {
   const onMistake = vi.fn();
   const onComplete = vi.fn();
@@ -56,7 +60,9 @@ it("Fix: text settings, four sizes, icon meanings and names", async () => {
   expect(onMistake).toHaveBeenCalledTimes(1);
   setReading("size", 16);
   setReading("lineHeight", 1.5);
+  expect(screen.getByText(/up to 120 characters per line/)).toBeVisible();
   setReading("lineLength", 60);
+  expect(screen.getByText(/up to 60 characters per line/)).toBeVisible();
   setReading("headingLineHeight", 1.2);
   await expectNoAxeViolations(container);
   await press("Check answer");
@@ -125,7 +131,7 @@ it("Fix: text settings, four sizes, icon meanings and names", async () => {
   }
   expect(onComplete).toHaveBeenCalledOnce();
   expect(onMistake).toHaveBeenCalledTimes(6);
-});
+}, 20_000);
 
 it("draws the concept, before and after", async () => {
   if (!Before || !After) throw new Error("This level has its own comparison");
