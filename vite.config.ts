@@ -32,5 +32,7 @@ export default defineConfig(({ mode }) => ({
     include: ["src/**/*.test.{ts,tsx}"],
     setupFiles: ["./src/test/setup.ts"],
     restoreMocks: true,
+    // Contrast tests read the real token files.
+    css: true,
   },
 }));
