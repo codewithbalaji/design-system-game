@@ -1,0 +1,209 @@
+.newBrand {
+  --brand: var(--plank-color-primary);
+  --on-brand: var(--plank-color-on-primary);
+}
+
+.root {
+  display: grid;
+  gap: var(--plank-space-2);
+  padding: var(--plank-space-2);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--plank-space-2);
+}
+
+.screen,
+.place {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  overflow: clip;
+  padding: 0;
+  border: 1px solid var(--plank-color-border);
+  border-radius: var(--plank-radius);
+  background: var(--plank-color-bg);
+  color: var(--plank-color-text);
+  font-family: inherit;
+  text-align: start;
+}
+
+.screen:is(button) {
+  cursor: pointer;
+}
+
+.screen[aria-disabled="true"] {
+  cursor: default;
+}
+
+.screen:focus-visible {
+  outline: 3px solid var(--plank-color-text);
+  outline-offset: 2px;
+}
+
+/* One after another, so the color visibly spreads. No delay with reduced motion. */
+.paint {
+  background: var(--brand);
+  color: var(--on-brand);
+  transition: background-color var(--ds-duration-slow) var(--ds-ease)
+    calc(var(--ds-duration-fast) * var(--order, 0) / 3);
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--plank-space-1);
+  min-block-size: 1.625rem;
+  padding-inline: var(--plank-space-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: var(--plank-line-tight);
+}
+
+.name svg {
+  flex: none;
+}
+
+.body {
+  display: grid;
+  align-content: space-between;
+  gap: var(--plank-space-1);
+  min-block-size: 3rem;
+  padding: var(--plank-space-2);
+}
+
+.lines {
+  display: grid;
+  gap: var(--plank-space-1);
+}
+
+.lines > span {
+  min-block-size: 0.375rem;
+  border-radius: 2px;
+  background: var(--plank-color-surface);
+}
+
+.form > span {
+  border: 1px solid var(--plank-color-border);
+  background: var(--plank-color-bg);
+}
+
+.cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.cards > span {
+  min-block-size: 1rem;
+}
+
+.action {
+  justify-self: end;
+  inline-size: 45%;
+  block-size: 0.625rem;
+  border-radius: 3px;
+}
+
+/* Hover color and email */
+.places {
+  display: grid;
+  gap: var(--plank-space-2);
+}
+
+.place {
+  gap: var(--plank-space-2);
+  padding: var(--plank-space-2) var(--plank-space-4);
+}
+
+.placeHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--plank-space-2);
+}
+
+.placeName {
+  font-weight: 600;
+}
+
+.flag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--plank-space-1);
+  font-size: var(--plank-text-caption);
+  font-weight: 600;
+}
+
+.missed {
+  color: var(--plank-color-danger);
+}
+
+.note {
+  color: var(--plank-color-text-muted);
+  font-size: var(--plank-text-caption);
+}
+
+.example {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--plank-space-2);
+  font-size: var(--plank-text-caption);
+}
+
+.button {
+  position: relative;
+  padding: var(--plank-space-2) var(--plank-space-4);
+  border-radius: var(--plank-radius);
+  font-weight: 600;
+  line-height: var(--plank-line-tight);
+}
+
+.pointer {
+  position: absolute;
+  inset-block-end: -0.625rem;
+  inset-inline-end: 0.25rem;
+  fill: var(--plank-color-bg);
+  color: var(--plank-color-text);
+}
+
+/* Token */
+.token {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--plank-space-1) var(--plank-space-2);
+  padding: var(--plank-space-2) var(--plank-space-4);
+  border: 2px solid var(--plank-color-text);
+  border-radius: var(--plank-radius);
+  background: var(--plank-color-bg);
+  font-weight: 600;
+}
+
+.token code {
+  font-size: var(--plank-text-body);
+}
+
+.swatch {
+  flex: none;
+  inline-size: var(--plank-space-6);
+  block-size: var(--plank-space-6);
+  border-radius: var(--plank-radius-full);
+}
+
+@container plank (width >= 34rem) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .places {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .body {
+    min-block-size: 4rem;
+  }
+}

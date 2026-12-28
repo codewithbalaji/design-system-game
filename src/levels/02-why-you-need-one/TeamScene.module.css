@@ -1,0 +1,93 @@
+.root {
+  display: grid;
+  gap: var(--plank-space-4);
+  padding: var(--plank-space-4);
+}
+
+.name {
+  font-size: var(--plank-text-heading);
+  font-weight: 600;
+  line-height: var(--plank-line-tight);
+}
+
+.facts,
+.pieces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--plank-space-2);
+  list-style: none;
+}
+
+.facts li,
+.pieces li {
+  padding: var(--plank-space-1) var(--plank-space-2);
+  border-radius: var(--plank-radius);
+  font-size: var(--plank-text-caption);
+}
+
+.facts li {
+  background: var(--plank-color-surface);
+}
+
+.pieces li {
+  border: 1px solid var(--plank-color-primary);
+  color: var(--plank-color-primary);
+  font-weight: 600;
+}
+
+/* Tall enough for the biggest system, so the bars below don't jump. */
+.chosen {
+  display: grid;
+  align-content: start;
+  gap: var(--plank-space-1);
+  min-block-size: 6.25rem;
+}
+
+.label {
+  font-weight: 600;
+}
+
+.nothing,
+.note {
+  color: var(--plank-color-text-muted);
+}
+
+.note {
+  font-size: var(--plank-text-caption);
+}
+
+.outcome {
+  display: grid;
+  gap: var(--plank-space-2);
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--plank-space-1);
+}
+
+.track {
+  grid-column: 1 / -1;
+  block-size: var(--plank-space-4);
+  overflow: clip;
+  border: 1px solid var(--plank-color-border);
+  border-radius: var(--plank-radius-full);
+}
+
+.fill,
+.striped {
+  display: block;
+  block-size: 100%;
+  background: var(--plank-color-primary);
+  transition: inline-size var(--ds-duration-slow) var(--ds-ease);
+}
+
+/* A pattern as well as a color keeps cost and saving apart. */
+.striped {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--plank-color-text-muted) 0 6px,
+    var(--plank-color-bg) 6px 10px
+  );
+}

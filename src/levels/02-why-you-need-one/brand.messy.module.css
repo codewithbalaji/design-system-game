@@ -1,0 +1,5 @@
+/* The old brand color, typed by hand into every place. */
+.oldBrand {
+  --brand: #c2410c;
+  --on-brand: #ffffff;
+}
