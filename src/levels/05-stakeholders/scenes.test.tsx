@@ -10,7 +10,8 @@ import {
   roles,
   struggleText,
 } from "./content";
-import { checkMatch } from "./logic";
+import { checkMatch, missingRoles, tryModal } from "./logic";
+import { ModalMock } from "./ModalMock";
 import { scenes } from "./scenes";
 
 const { Struggle, Fix, ConceptVisual } = scenes;
@@ -95,6 +96,24 @@ it("Fix: covers seven roles, explains blocked moves, matches questions", async (
   }
   expect(onMistake).toHaveBeenCalledTimes(1);
   expect(onComplete).toHaveBeenCalledOnce();
+});
+
+it("Press Tab says where the modal shows the focus, for every pair of roles", () => {
+  for (const first of roles)
+    for (const second of roles) {
+      if (first.id === second.id) continue;
+      const missing = missingRoles([first.id, second.id]).map(({ id }) => id);
+      const { container, unmount } = render(<ModalMock missing={missing} />);
+      const focused = container.querySelectorAll('[class*="focused"]');
+      const said = tryModal("tab", missing);
+      if (said === struggleText.outcomes.noFocus)
+        expect(focused).toHaveLength(0);
+      else {
+        expect(focused).toHaveLength(1);
+        expect(said).toContain(focused[0]?.textContent);
+      }
+      unmount();
+    }
 });
 
 it("the concept visual lists seven questions", async () => {

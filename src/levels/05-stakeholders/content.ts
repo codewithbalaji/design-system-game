@@ -163,8 +163,8 @@ export const struggleText = {
     focusBehind:
       "Focus moves to “Open project”, behind the modal. With only a keyboard, you can't reach the question.",
     noFocus: "Nothing gets focus. A picture has no buttons to reach.",
-    focusInside:
-      "Focus moves to the first button in the modal. This part works.",
+    focusInside: (button: string) =>
+      `Focus moves to ${button}, inside the modal. This part works.`,
   },
 };
 

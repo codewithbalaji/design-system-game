@@ -39,7 +39,10 @@ describe("the modal", () => {
     expect(tryModal("button", [])).toBe(outcomes.works);
     expect(tryModal("tab", ["accessibility"])).toBe(outcomes.focusBehind);
     expect(tryModal("tab", ["frontend"])).toBe(outcomes.noFocus);
-    expect(tryModal("tab", [])).toBe(outcomes.focusInside);
+    expect(tryModal("tab", ["writer"])).toBe(
+      "Focus moves to Cancel, inside the modal. This part works.",
+    );
+    expect(tryModal("tab", [])).toBe(outcomes.focusInside("Keep project"));
   });
 });
 

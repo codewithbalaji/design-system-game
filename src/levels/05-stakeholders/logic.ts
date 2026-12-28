@@ -38,7 +38,12 @@ export function tryModal(action: "button" | "tab", missing: readonly RoleId[]) {
     return missing.includes("writer") ? outcomes.vague : outcomes.works;
   }
   if (missing.includes("accessibility")) return outcomes.focusBehind;
-  return isPicture ? outcomes.noFocus : outcomes.focusInside;
+  if (isPicture) return outcomes.noFocus;
+  // The safe choice gets the focus. Its label depends on the content writer.
+  const { keep } = modalText;
+  return outcomes.focusInside(
+    missing.includes("writer") ? keep.vague : keep.clear,
+  );
 }
 
 /* Fix */
