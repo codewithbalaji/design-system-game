@@ -51,11 +51,18 @@ it("plays Fix to the end and counts mistakes", async () => {
   await expectNoAxeViolations(container);
 
   await press("Delete");
+  const note = buttons.find(({ id }) => id === "delete")?.detail ?? "";
+  // Once in the closed Inspect note, once next to the choices.
+  expect(screen.getAllByText(note).at(-1)).toBeVisible();
+  await press("Delete");
+  expect(screen.getByText(buttonsText.pick)).toBeVisible();
+  await press("Delete");
   await place("primary");
   expect(screen.getByText(sortFeedback.red.primary)).toBeVisible();
   expect(
-    screen.getByText(`${buttonsText.trying}: ${label(groups, "primary")}`),
-  ).toBeVisible();
+    screen.getAllByText(`${buttonsText.trying}: ${label(groups, "primary")}`),
+  ).toHaveLength(2);
+  await expectNoAxeViolations(container);
   await place("danger");
   for (const button of buttons.filter(({ id }) => id !== "delete")) {
     await press(button.label);

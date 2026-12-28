@@ -1,6 +1,8 @@
-import { useState } from "react";
-import { VisuallyHidden } from "@/design-system/components";
+import { ArrowRight } from "lucide-react";
+import { useState, type MouseEvent } from "react";
+import { Icon, VisuallyHidden } from "@/design-system/components";
 import { SortIntoGroups } from "@/game/interactions";
+import { useAnnounce } from "@/game/components/LiveRegion";
 import { SceneLayout } from "@/game/components/SceneLayout";
 import { Plank } from "@/plank/Plank";
 import { Sample } from "./AuditButtons";
@@ -26,34 +28,100 @@ interface PartProps {
 type Decisions = Partial<Record<ButtonId, { group: GroupId; right: boolean }>>;
 
 export function ButtonsPart({ onMistake, next }: PartProps) {
+  const announce = useAnnounce();
   const [decisions, setDecisions] = useState<Decisions>({});
+  /** The button in the panel, and whether it is still selected in the list. */
+  const [current, setCurrent] = useState<{ id: ButtonId; selected: boolean }>();
   const isDone = buttons.every(({ id }) => decisions[id]?.right);
+
+  // SortIntoGroups doesn't report a selection, so this listens for the click on
+  // an item and follows the same rule: a second click clears it.
+  function followSelection(event: MouseEvent) {
+    const item = (event.target as Element).closest("button");
+    const id = item?.querySelector<HTMLElement>("[data-audit-button]")?.dataset
+      .auditButton;
+    const button = buttons.find((other) => other.id === id);
+    if (!button) return;
+    const isCleared = current?.selected && current.id === button.id;
+    setCurrent(isCleared ? undefined : { id: button.id, selected: true });
+    if (!isCleared) announce(button.detail);
+  }
 
   return (
     <SceneLayout
       instructions={<p>{text.instructions}</p>}
       scene={isDone ? <Outcome /> : <Inspector decisions={decisions} />}
       controls={
-        <SortIntoGroups
-          legend={text.legend}
-          items={buttons}
-          groups={groups}
-          check={(id, group) => {
-            const feedback = checkButton(id, group);
-            setDecisions({
-              ...decisions,
-              [id]: { group: group as GroupId, right: feedback.correct },
-            });
-            return feedback;
-          }}
-          renderItem={(item) => (
-            <Sample id={item.id as ButtonId} label={item.label} />
-          )}
-          onMistake={onMistake}
-          onSolved={next}
-        />
+        <div className={styles.sorting} onClick={followSelection}>
+          {!isDone && <CurrentButton id={current?.id} decisions={decisions} />}
+          <SortIntoGroups
+            legend={text.legend}
+            items={buttons}
+            groups={groups}
+            check={(id, group) => {
+              const feedback = checkButton(id, group);
+              setDecisions({
+                ...decisions,
+                [id]: { group: group as GroupId, right: feedback.correct },
+              });
+              return feedback;
+            }}
+            renderItem={(item) => (
+              <span data-audit-button={item.id}>
+                <Sample id={item.id as ButtonId} label={item.label} />
+              </span>
+            )}
+            onPlaced={(id) =>
+              setCurrent({ id: id as ButtonId, selected: false })
+            }
+            onMistake={onMistake}
+            onSolved={next}
+          />
+        </div>
       }
     />
+  );
+}
+
+interface CurrentButtonProps {
+  id: ButtonId | undefined;
+  decisions: Decisions;
+}
+
+/** Stays in view while the player decides: the Inspect note, and what the last try did. */
+function CurrentButton({ id, decisions }: CurrentButtonProps) {
+  const button = buttons.find((other) => other.id === id);
+  const decision = id && decisions[id];
+  const group = groups.find(({ value }) => value === decision?.group);
+  return (
+    <Plank className={styles.current}>
+      {button ? (
+        <>
+          <p className={styles.currentLook}>
+            <Sample id={button.id} label={button.label} />
+            {group && (
+              <>
+                <Icon icon={ArrowRight} />
+                <Sample
+                  id={button.id}
+                  label={button.label}
+                  group={group.value}
+                />
+              </>
+            )}
+          </p>
+          {group && (
+            <p className={styles.decision}>
+              {!decision?.right && `${text.trying}: `}
+              {group.label}
+            </p>
+          )}
+          <p>{button.detail}</p>
+        </>
+      ) : (
+        <p>{text.pick}</p>
+      )}
+    </Plank>
   );
 }
 

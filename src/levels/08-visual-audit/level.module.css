@@ -152,6 +152,45 @@
   cursor: pointer;
 }
 
+/* The selected button, next to the choices */
+.sorting {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-4);
+}
+
+.current {
+  display: grid;
+  align-content: center;
+  gap: var(--plank-space-1);
+  min-block-size: 7rem;
+  padding: var(--plank-space-2) var(--plank-space-4);
+  border: 2px solid var(--plank-color-border);
+  border-radius: var(--plank-radius);
+  font-size: var(--plank-text-caption);
+}
+
+.currentLook {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--plank-space-2);
+}
+
+/* On a very low screen it would cover too much. */
+@media (height >= 32rem) {
+  .current {
+    position: sticky;
+    z-index: 1;
+    inset-block-start: var(--ds-space-2);
+  }
+
+  /* Keeps the panel from covering a control that gets focus. */
+  .sorting button {
+    scroll-margin-block-start: 12rem;
+  }
+}
+
 .outcomeTitle {
   font-size: var(--plank-text-heading);
 }

@@ -154,7 +154,7 @@ export const buttons: AuditButton[] = [
     kind: "green",
     label: "Pay",
     detail:
-      'Green, only in Checkout. The code says "test-b". Nobody here knows why.',
+      'Green, only in Checkout. The code says "test-b". Nobody here knows who runs test-b, or if it is still running.',
   },
 ];
 
@@ -206,7 +206,7 @@ export const sortFeedback: Record<ButtonKind, Record<GroupId, string>> = {
     danger:
       "Red warns people before they lose something. That difference is deliberate, so it stays as the danger variant.",
     small:
-      "A smaller Delete is easier to hit by accident, and the warning is gone. Color is the difference that matters here.",
+      "A smaller Delete is harder to press, and the warning is gone. Color is the difference that matters here.",
     ask: "Inspect already gives the reason: it deletes a project for good. The red is a warning.",
   },
   small: {
@@ -222,14 +222,14 @@ export const sortFeedback: Record<ButtonKind, Record<GroupId, string>> = {
   },
   green: {
     primary:
-      'Pay is blue now, and the results of "test-b" are ruined. Someone may have been comparing the two colors for weeks.',
+      'Pay is blue now. If "test-b" is still running, its results are ruined. Find out who runs it first.',
     secondary:
-      'Pay is grey now. Fewer people find it, and "test-b" is ruined. Find out who runs it first.',
+      'Pay is grey now. Fewer people find it, and if "test-b" is still running, its results are ruined.',
     danger:
-      "Pay is red now, and people stop before they pay. Nobody knows yet what the green is for.",
+      "Pay is red now, and people stop before they pay. And nobody knows yet if test-b is still running.",
     small:
-      "Pay is tiny now, on the screen where people need it most. Nobody knows yet what the green is for.",
-    ask: 'You don\'t know why it is green. "test-b" sounds like an experiment, so ask before you change it.',
+      "Pay is tiny now, on the screen where people need it most. And nobody knows yet if test-b is still running.",
+    ask: '"test-b" is an experiment, and it may still be running. Find out who runs it before you change the button.',
   },
 };
 
@@ -240,11 +240,12 @@ export const buttonsText = {
   legend: "What happens to each button?",
   scene: "Simulation: the 11 button styles in Plank",
   inspect: "Inspect",
+  pick: "Select a button to inspect it.",
   trying: "Your last try",
   outcome: "Simulation: the button system after the audit",
   outcomeTitle: "11 styles became 3 variants and 1 extra size",
   outcomeNote:
-    "The green button stays until someone explains it. It may be an experiment.",
+    "The green button stays until you know if test-b is still running.",
 };
 
 export const outcome: { group: GroupId; name: string; sample: string }[] = [
