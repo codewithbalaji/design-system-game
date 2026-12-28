@@ -89,6 +89,8 @@ export interface Situation {
   need: Need;
   /** Buttons in the banner or modal. A toast has none. */
   actions: string[];
+  /** The last action destroys something, so it looks dangerous. */
+  destructive?: boolean;
   /** What Sam says for each part. */
   reactions: Record<MessagePart, string>;
 }
@@ -125,6 +127,7 @@ export const situations: Situation[] = [
     page: "Office move",
     need: "decide",
     actions: ["Keep project", "Delete project"],
+    destructive: true,
     reactions: {
       toast: "Wait, delete what? It vanished before I could answer.",
       banner: "I never noticed that question. Is my project deleted or not?",
@@ -161,6 +164,7 @@ export const situations: Situation[] = [
     page: "Create project",
     need: "decide",
     actions: ["Stay on page", "Leave page"],
+    destructive: true,
     reactions: {
       toast: "I saw a flash of text, and then my work was gone.",
       banner: "I didn't see the strip and kept clicking. My changes are lost.",

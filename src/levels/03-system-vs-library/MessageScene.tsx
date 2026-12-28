@@ -14,12 +14,19 @@ interface MessageProps {
   part: MessagePart;
   message: string;
   actions: string[];
+  destructive?: boolean | undefined;
   /** The toast has already disappeared. */
   gone?: boolean;
 }
 
 /** One message as a toast, a banner or a modal. */
-export function Message({ part, message, actions, gone }: MessageProps) {
+export function Message({
+  part,
+  message,
+  actions,
+  destructive,
+  gone,
+}: MessageProps) {
   if (part === "toast")
     return gone ? (
       <p className={cx(styles.toast, styles.gone)}>{text.gone}</p>
@@ -35,7 +42,8 @@ export function Message({ part, message, actions, gone }: MessageProps) {
       key={action}
       className={cx(
         styles.action,
-        index === actions.length - 1 && styles.mainAction,
+        index === actions.length - 1 &&
+          (destructive ? styles.dangerAction : styles.mainAction),
       )}
     >
       {action}
@@ -73,7 +81,13 @@ export function MessageScene({ situation, part, reacted }: MessageSceneProps) {
   const { page, message, actions } = situation;
   const partName = messageParts.find(({ value }) => value === part)?.label;
   const chosen = part && (
-    <Message part={part} message={message} actions={actions} gone={reacted} />
+    <Message
+      part={part}
+      message={message}
+      actions={actions}
+      destructive={situation.destructive}
+      gone={reacted}
+    />
   );
 
   return (

@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, it, vi } from "vitest";
 import { expectNoAxeViolations } from "@/test/axe";
@@ -74,4 +74,15 @@ it("Fix: plays all six situations and counts mistakes", async () => {
 it("shows the concept without accessibility problems", async () => {
   const { container } = render(<ConceptVisual />);
   await expectNoAxeViolations(container);
+});
+
+it("shows a destructive action in the danger style, and only that", async () => {
+  render(<Fix onMistake={vi.fn()} onComplete={vi.fn()} />);
+  await choose("Modal");
+  expect(screen.getByText("OK").className).not.toMatch(/danger/);
+  cleanup();
+
+  render(<ConceptVisual />);
+  expect(screen.getByText("Delete project").className).toMatch(/danger/);
+  expect(screen.getByText("Keep project").className).not.toMatch(/danger/);
 });

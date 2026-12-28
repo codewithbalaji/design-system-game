@@ -23,6 +23,7 @@ export function ConceptVisual() {
                   part={part}
                   message={example.message}
                   actions={example.actions}
+                  destructive={example.destructive}
                 />
               )}
             </li>

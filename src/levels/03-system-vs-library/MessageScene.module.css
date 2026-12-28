@@ -148,6 +148,12 @@
   color: var(--plank-color-on-primary);
 }
 
+/* The same danger style as in the rest of Plank. */
+.dangerAction {
+  border-color: var(--plank-color-danger);
+  color: var(--plank-color-danger);
+}
+
 .description {
   position: absolute;
   inline-size: 1px;
