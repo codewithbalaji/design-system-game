@@ -1,0 +1,115 @@
+.pair {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  margin-inline-end: var(--ds-space-3);
+}
+
+.muted {
+  color: var(--ds-color-text-muted);
+  font-size: var(--ds-text-sm);
+}
+
+.field,
+.stack {
+  flex: 1 1 100%;
+  min-width: 0;
+  max-width: 28rem;
+}
+
+.stack,
+.card {
+  display: grid;
+  gap: var(--ds-space-2);
+}
+
+.card {
+  justify-items: start;
+  flex: 0 1 20rem;
+}
+
+.rows {
+  display: grid;
+  background: var(--ds-color-surface);
+  border: var(--ds-border-width) solid var(--ds-color-border-subtle);
+  border-radius: var(--ds-radius-sm);
+}
+
+.rows > * {
+  padding: var(--ds-space-3);
+  transition: padding var(--ds-duration-slow) var(--ds-ease);
+}
+
+.rows > * + *,
+.list > * + * {
+  border-block-start: var(--ds-border-width) solid var(--ds-color-border-subtle);
+}
+
+.rows[data-compact="true"] > * {
+  padding-block: 0;
+}
+
+.list {
+  flex: 1 1 100%;
+  min-width: 0;
+  background: var(--ds-color-surface);
+  border: var(--ds-border-width) solid var(--ds-color-border-subtle);
+  border-radius: var(--ds-radius-sm);
+  list-style: none;
+}
+
+.list > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--ds-space-4);
+  padding: var(--ds-space-2) var(--ds-space-3);
+}
+
+.carousel {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-3);
+}
+
+.slide {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--ds-space-1);
+  width: 10rem;
+  max-width: 100%;
+  min-height: 7rem;
+  padding: var(--ds-space-3);
+  background: var(--ds-color-surface);
+  border: var(--ds-border-width) solid var(--ds-color-border-subtle);
+  border-radius: var(--ds-radius-sm);
+  text-align: center;
+}
+
+.menu {
+  z-index: 1;
+  min-width: 11rem;
+  padding: var(--ds-space-1);
+  background: var(--ds-color-surface);
+  color: var(--ds-color-text);
+  border: var(--ds-border-width) solid var(--ds-color-edge);
+  border-radius: var(--ds-radius-md);
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  min-height: var(--ds-touch-target);
+  padding-inline: var(--ds-space-3);
+  border-radius: var(--ds-radius-sm);
+  cursor: pointer;
+}
+
+/* Radix moves focus to the item under the pointer too. */
+.menuItem[data-highlighted] {
+  outline: 3px solid var(--ds-color-focus);
+  outline-offset: -3px;
+  background: var(--ds-color-surface-sunken);
+}
