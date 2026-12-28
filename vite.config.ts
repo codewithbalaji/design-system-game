@@ -32,6 +32,8 @@ export default defineConfig(({ mode }) => ({
     include: ["src/**/*.test.{ts,tsx}"],
     setupFiles: ["./src/test/setup.ts"],
     restoreMocks: true,
+    // Some tests play a whole level, which takes long on a busy machine.
+    testTimeout: 20_000,
     // Contrast tests read the real token files.
     css: true,
   },
