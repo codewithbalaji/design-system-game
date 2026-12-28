@@ -45,6 +45,8 @@ export interface LevelContent {
   /** Points this level adds to each Plank health meter. */
   meters: Meters;
   handbook: string[];
+  /** Only for levels that define their own stars (14 and 15). Shown in Result. */
+  starRules?: string;
 }
 
 export interface SceneProps {

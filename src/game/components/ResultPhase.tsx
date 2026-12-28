@@ -71,6 +71,7 @@ export function ResultPhase({
         </div>
         <div className={styles.column}>
           <StarResult
+            starRules={content.starRules}
             stars={attempt.stars}
             mistakes={attempt.mistakes}
             hintUsed={attempt.hintUsed}

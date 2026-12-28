@@ -6,11 +6,19 @@ export interface StarAttempt {
   stars: Stars;
   mistakes: number;
   hintUsed: boolean;
+  /** The level's own rules, which replace the default explanation. */
+  starRules?: string | undefined;
 }
 
 /** Says why an attempt earned its stars, and what would earn more. */
-export function starReason({ stars, mistakes, hintUsed }: StarAttempt): string {
+export function starReason({
+  stars,
+  mistakes,
+  hintUsed,
+  starRules,
+}: StarAttempt): string {
   const text = shellText.stars;
+  if (starRules) return starRules;
   if (stars !== attemptStars({ mistakes, hintUsed })) return text.ownRules;
   if (stars === 3) return text.perfect;
   const reasons = [

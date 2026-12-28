@@ -67,7 +67,7 @@ function Level({ entry }: { entry: LevelEntry }) {
   const resultMessage = attempt
     ? [
         `${shellText.stars.earned(stars)}.`,
-        starReason({ ...attempt, stars }),
+        starReason({ ...attempt, stars, starRules: content.starRules }),
         describeHealthChanges(previousHealth, health),
       ].join(" ")
     : "";
