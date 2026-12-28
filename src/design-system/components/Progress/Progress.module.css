@@ -1,0 +1,89 @@
+.container {
+  container-type: inline-size;
+}
+
+.root {
+  display: flex;
+  gap: var(--ds-space-2);
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--ds-space-2);
+  min-inline-size: 0;
+  color: var(--ds-color-text-muted);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-line-tight);
+}
+
+.step:first-child {
+  flex-grow: 0;
+}
+
+/* The line between two steps. */
+.step + .step::before {
+  content: "";
+  flex: 1;
+  min-inline-size: var(--ds-space-2);
+  block-size: var(--ds-border-width);
+  background: var(--ds-color-border);
+}
+
+.marker {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  border: var(--ds-border-width) solid var(--ds-color-border);
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-color-surface);
+  font-weight: var(--ds-weight-strong);
+}
+
+.completed .marker {
+  border-color: var(--ds-color-text);
+  background: var(--ds-color-text);
+  color: var(--ds-color-bg);
+}
+
+.current {
+  color: var(--ds-color-text);
+  font-weight: var(--ds-weight-strong);
+}
+
+.current .marker {
+  border-color: var(--ds-color-edge);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-color-accent);
+  color: var(--ds-color-on-accent);
+}
+
+/* Narrow: only the current label is visible. The rest stays for screen readers. */
+@container (inline-size < 36rem) {
+  .root,
+  .step {
+    gap: var(--ds-space-1);
+  }
+
+  .current {
+    flex-shrink: 0;
+  }
+
+  .current .label {
+    margin-inline: var(--ds-space-1);
+  }
+
+  .step:not(.current) .label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

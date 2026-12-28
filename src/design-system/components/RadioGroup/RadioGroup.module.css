@@ -1,0 +1,115 @@
+.root {
+  position: relative;
+  display: grid;
+  gap: var(--ds-space-3);
+}
+
+.legend {
+  font-weight: var(--ds-weight-strong);
+}
+
+.options {
+  display: grid;
+  gap: var(--ds-space-3);
+}
+
+.option {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ds-space-3);
+  min-block-size: var(--ds-touch-target);
+  padding: var(--ds-space-3) var(--ds-space-4);
+  border: var(--ds-border-width) solid var(--ds-color-edge);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-color-surface);
+  box-shadow: 0 var(--ds-edge) 0 var(--ds-color-edge);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    translate var(--ds-duration-fast) var(--ds-ease),
+    box-shadow var(--ds-duration-fast) var(--ds-ease),
+    background-color var(--ds-duration-fast) var(--ds-ease);
+}
+
+@media (hover: hover) {
+  .option:hover {
+    background: var(--ds-color-surface-sunken);
+  }
+}
+
+/* The chosen piece stays pressed in, with a thicker outline and a filled dot. */
+.option:active,
+.option:has([data-state="checked"]) {
+  translate: 0 var(--ds-edge);
+  box-shadow: 0 0 0 1px var(--ds-color-edge);
+}
+
+.option:has(:focus-visible) {
+  outline: 3px solid var(--ds-color-focus);
+  outline-offset: calc(var(--ds-edge) + 2px);
+}
+
+.option:has(:disabled) {
+  translate: none;
+  border: var(--ds-border-width) dashed var(--ds-color-border);
+  background: transparent;
+  box-shadow: none;
+  color: var(--ds-color-text-muted);
+  cursor: not-allowed;
+}
+
+/* After a check the choice is locked, but it must stay easy to spot. */
+.option:has([data-state="checked"]:disabled) {
+  border-style: solid;
+}
+
+.radio {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+
+  /* Centers on the first line of the label. */
+  margin-block: calc((1lh - 1.25rem) / 2);
+  padding: 0;
+  border: var(--ds-border-width) solid currentcolor;
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-color-surface);
+  cursor: inherit;
+}
+
+/* The row shows focus. */
+.radio:focus-visible {
+  outline: none;
+}
+
+.radio[data-state="checked"]:enabled {
+  border-color: var(--ds-color-edge);
+  background: var(--ds-color-accent);
+  color: var(--ds-color-on-accent);
+}
+
+.dot {
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: var(--ds-radius-full);
+  background: currentcolor;
+}
+
+.text {
+  display: grid;
+  gap: var(--ds-space-1);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.label {
+  font-weight: var(--ds-weight-strong);
+}
+
+.description {
+  color: var(--ds-color-text-muted);
+  font-size: var(--ds-text-sm);
+}
