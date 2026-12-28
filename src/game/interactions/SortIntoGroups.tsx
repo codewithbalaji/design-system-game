@@ -122,12 +122,8 @@ export function SortIntoGroups({
                   }}
                   type="button"
                   aria-pressed={selected === item.id}
-                  aria-label={item.label}
-                  aria-describedby={
-                    item.detail && !renderItem
-                      ? `${id}-${item.id}-detail`
-                      : undefined
-                  }
+                  // Without renderItem, the visible text is the name.
+                  aria-label={renderItem ? item.label : undefined}
                   onClick={() => select(item.id)}
                   className={styles.item}
                 >
@@ -139,12 +135,7 @@ export function SortIntoGroups({
                       <>
                         <span>{item.label}</span>
                         {item.detail && (
-                          <span
-                            id={`${id}-${item.id}-detail`}
-                            className={styles.note}
-                          >
-                            {item.detail}
-                          </span>
+                          <span className={styles.note}> {item.detail}</span>
                         )}
                       </>
                     )}

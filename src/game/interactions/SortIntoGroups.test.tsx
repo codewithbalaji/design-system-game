@@ -41,14 +41,13 @@ const item = (name: string) => screen.getByRole("button", { name });
 it("is played with the keyboard and keeps a wrongly placed item selected", async () => {
   const game = setup();
   await expectNoAxeViolations(game.container);
-  expect(item("Brand blue")).toHaveAccessibleDescription("A color");
 
-  await game.press("button", "Brand blue");
-  expect(item("Brand blue")).toHaveAttribute("aria-pressed", "true");
+  await game.press("button", "Brand blue A color");
+  expect(item("Brand blue A color")).toHaveAttribute("aria-pressed", "true");
   await game.press("button", "Place here: Components");
   await game.user.keyboard("{Enter}");
   expect(game.onMistake).toHaveBeenCalledOnce();
-  expect(item("Brand blue")).toHaveAttribute("aria-pressed", "true");
+  expect(item("Brand blue A color")).toHaveAttribute("aria-pressed", "true");
   expect(item("Place here: Components")).toHaveFocus();
   game.announced("Not quite. It is a value, not a part.");
   const components = screen.getByRole("group", { name: "Components" });
@@ -59,7 +58,7 @@ it("is played with the keyboard and keeps a wrongly placed item selected", async
   expect(game.onPlaced).toHaveBeenCalledExactlyOnceWith("blue", "tokens");
   game.announced("That's right. It fits. 2 items left.");
   expect(
-    screen.queryByRole("button", { name: "Brand blue" }),
+    screen.queryByRole("button", { name: "Brand blue A color" }),
   ).not.toBeInTheDocument();
   const tokens = screen.getByRole("group", { name: "Tokens" });
   expect(within(tokens).getByText("Brand blue")).toBeVisible();
