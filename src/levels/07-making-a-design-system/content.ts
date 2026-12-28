@@ -250,12 +250,28 @@ export const stepOrder: StepId[] = [
 
 /** The starting order. Never the answer. */
 export const steps: (Item & { id: StepId })[] = [
-  { id: "build", label: "Build tokens and components" },
-  { id: "audit", label: "Audit" },
-  { id: "migrate", label: "Migrate gradually" },
-  { id: "choose", label: "Choose a standard" },
-  { id: "pilot", label: "Pilot on one screen" },
-  { id: "group", label: "Group duplicates" },
+  {
+    id: "build",
+    label: "Build tokens and components",
+    detail: "Make the shared values and parts",
+  },
+  { id: "audit", label: "Audit", detail: "List what exists" },
+  {
+    id: "migrate",
+    label: "Migrate gradually",
+    detail: "Move screens over, one by one",
+  },
+  {
+    id: "choose",
+    label: "Choose a standard",
+    detail: "Agree on one version to keep",
+  },
+  { id: "pilot", label: "Pilot on one screen", detail: "Try it in one place" },
+  {
+    id: "group",
+    label: "Group duplicates",
+    detail: "Put parts with the same job together",
+  },
 ];
 
 /** For each neighbouring pair in the right order: what goes wrong when it is swapped. */
