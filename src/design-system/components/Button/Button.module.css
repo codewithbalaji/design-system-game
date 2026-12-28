@@ -85,6 +85,11 @@
     box-shadow: 0 calc(var(--ds-edge) + 1px) 0 var(--ds-color-edge);
   }
 
+  /* The hit area grows with the lift, so the pointer never falls off the edge. */
+  .root:hover::after {
+    --reach: calc(-1 * (var(--ds-edge) + var(--ds-border-width) + 1px));
+  }
+
   .secondary:hover,
   .ghost:hover {
     background: var(--ds-color-surface-sunken);
