@@ -61,7 +61,10 @@ export interface MatchPairsProps extends InteractionProps {
   onSolved: (result: FirstTries) => void;
   onMatched?: (itemId: string, target: string) => void;
   renderItem?: (item: Item) => ReactNode;
+  /** Shuffles the items and the targets. Defaults to true. */
   shuffle?: boolean;
+  /** Set to false when the targets have a natural order. Defaults to `shuffle`. */
+  shuffleTargets?: boolean;
 }
 
 /** All items are visible. Select an item, then place it in a group. */
@@ -71,7 +74,10 @@ export interface SortIntoGroupsProps extends InteractionProps {
   check: (itemId: string, group: string) => Feedback;
   onSolved: (result: FirstTries) => void;
   onPlaced?: (itemId: string, group: string) => void;
+  /** Shown inside a button, so return no buttons, links or blocks. */
   renderItem?: (item: Item) => ReactNode;
+  /** Shuffles the items. Groups keep the given order. Defaults to true. */
+  shuffle?: boolean;
 }
 
 /** "Move up" and "Move down" buttons, then a check. */

@@ -1,0 +1,184 @@
+.root,
+.options,
+.part {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-4);
+}
+
+.root > button {
+  justify-self: start;
+}
+
+.options {
+  gap: var(--ds-space-3);
+}
+
+.part {
+  gap: var(--ds-space-6);
+}
+
+.legend,
+.itemLabel {
+  font-weight: var(--ds-weight-strong);
+}
+
+.note {
+  color: var(--ds-color-text-muted);
+  font-size: var(--ds-text-sm);
+  font-weight: var(--ds-weight-regular);
+}
+
+.partTitle {
+  font-size: var(--ds-text-lg);
+}
+
+.partTitle > .note {
+  font-family: var(--ds-font-body);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-2) var(--ds-space-3);
+}
+
+/* MatchPairs: the item in question. Flat, because it can't be pressed. */
+.current {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-1);
+  padding: var(--ds-space-4);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-color-surface-sunken);
+  overflow-wrap: anywhere;
+}
+
+/* SortIntoGroups */
+.items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-3);
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ds-space-2);
+  min-block-size: var(--ds-touch-target);
+  padding: var(--ds-space-2) var(--ds-space-3);
+  border: var(--ds-border-width) solid var(--ds-color-edge);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-color-surface);
+  box-shadow: 0 var(--ds-edge) 0 var(--ds-color-edge);
+  font-weight: var(--ds-weight-strong);
+  text-align: start;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    translate var(--ds-duration-fast) var(--ds-ease),
+    box-shadow var(--ds-duration-fast) var(--ds-ease),
+    background-color var(--ds-duration-fast) var(--ds-ease);
+}
+
+.item:focus-visible {
+  outline-offset: calc(var(--ds-edge) + 2px);
+}
+
+@media (hover: hover) {
+  .item:hover {
+    background: var(--ds-color-surface-sunken);
+  }
+}
+
+/* Same language as RadioGroup: pressed in, thicker outline, filled dot. */
+.item:active,
+.item[aria-pressed="true"] {
+  translate: 0 var(--ds-edge);
+  box-shadow: 0 0 0 1px var(--ds-color-edge);
+}
+
+.dot {
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin-block: calc((1lh - 1rem) / 2);
+  border: var(--ds-border-width) solid currentcolor;
+  border-radius: var(--ds-radius-full);
+}
+
+.item[aria-pressed="true"] .dot {
+  border-width: 0.3125rem;
+}
+
+.itemText {
+  display: grid;
+  gap: var(--ds-space-1);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-3);
+  padding: var(--ds-space-3) var(--ds-space-4) var(--ds-space-4);
+  border: var(--ds-border-width) solid var(--ds-color-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-color-surface);
+}
+
+.groupText {
+  flex: 1 1 8rem;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.placed {
+  display: grid;
+  gap: var(--ds-space-2);
+  list-style: none;
+}
+
+.placed > li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ds-space-2);
+}
+
+.check {
+  margin-block: calc((1lh - 1.25rem) / 2);
+  color: var(--ds-color-success);
+}
+
+/* OrderSteps */
+.step {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-3);
+  padding: var(--ds-space-3);
+  border: var(--ds-border-width) solid var(--ds-color-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-color-surface);
+}
+
+.number {
+  flex: none;
+  min-inline-size: 1.5ch;
+  font-family: var(--ds-font-heading);
+  font-size: var(--ds-text-lg);
+  font-weight: var(--ds-weight-heading);
+}
+
+.step > .itemText {
+  flex: 1;
+}
+
+.moves {
+  display: flex;
+  flex: none;
+  gap: var(--ds-space-2);
+}
