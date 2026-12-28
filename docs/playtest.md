@@ -1,6 +1,6 @@
 # Playtest
 
-Run after M2, before building level 4 (SPEC section 16).
+Not held yet. The owner chose to build all levels first (decision 18), so findings may still change them.
 
 Ask one person with no design system knowledge to play levels 1 to 3. Stay silent and take notes.
 
@@ -19,4 +19,4 @@ Ask one person with no design system knowledge to play levels 1 to 3. Stay silen
 
 ## Findings
 
-None yet. The first playtest happens after M2.
+None yet.
