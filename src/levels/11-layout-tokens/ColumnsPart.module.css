@@ -13,6 +13,7 @@
   font-weight: var(--ds-weight-strong);
 }
 
+.progress,
 .note {
   color: var(--ds-color-text-muted);
   font-size: var(--ds-text-sm);

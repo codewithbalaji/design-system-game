@@ -30,7 +30,13 @@ export function ColumnsPart({ onMistake, onSolved }: ColumnsPartProps) {
     tablet: 3,
     desktop: 3,
   });
+  const progress = useRef<HTMLParagraphElement>(null);
   const device = DEVICES[step];
+
+  // The new question replaces the button that had focus.
+  useEffect(() => {
+    if (step > 0) progress.current?.focus();
+  }, [step]);
 
   function next() {
     const following = DEVICES[step + 1];
@@ -40,7 +46,16 @@ export function ColumnsPart({ onMistake, onSolved }: ColumnsPartProps) {
 
   return (
     <SceneLayout
-      instructions={<p>{text.intro}</p>}
+      instructions={
+        <>
+          {device && (
+            <p ref={progress} tabIndex={-1} className={styles.progress}>
+              {text.progress(step + 1, DEVICES.length)}
+            </p>
+          )}
+          <p>{text.intro}</p>
+        </>
+      }
       scene={
         <div className={styles.scene}>
           <ScaleSlider

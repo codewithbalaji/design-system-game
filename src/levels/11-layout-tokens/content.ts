@@ -155,7 +155,7 @@ export const fix = {
   },
   gaps: {
     intro:
-      "Set four gaps. The sliders only stop on the scale: 4, 8, 16, 24 and 32. Label to input must be the smallest, section to section the biggest.",
+      "Set four gaps. The sliders only stop on the scale: 4, 8, 16, 24 and 32. Each gap should show what belongs together.",
     check: "Check answer",
     next: "Continue",
   },
@@ -167,6 +167,8 @@ export const fix = {
   columns: {
     intro:
       "Resize Plank with the slider. The project cards sit in a grid, and the number of columns can change at a breakpoint.",
+    progress: (current: number, total: number) =>
+      `Screen ${current} of ${total}`,
     slider: "Width of Plank",
     done: "Now move the slider again and watch the grid change at 600px and 1000px.",
     next: "Continue",

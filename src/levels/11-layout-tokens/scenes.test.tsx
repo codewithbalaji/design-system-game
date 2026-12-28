@@ -6,8 +6,11 @@ import { fix, SCALE, struggle } from "./content";
 import { scenes } from "./scenes";
 
 const { Struggle, Fix, ConceptVisual, Before, After } = scenes;
-const press = (name: string | RegExp) =>
-  userEvent.click(screen.getByRole("button", { name }));
+/** Pressing a button may move focus, but must never lose it. */
+async function press(name: string | RegExp) {
+  await userEvent.click(screen.getByRole("button", { name }));
+  expect(document.body).not.toHaveFocus();
+}
 const pick = (name: string | RegExp) =>
   userEvent.click(screen.getByRole("radio", { name }));
 const slide = (name: string, value: number) =>
@@ -37,6 +40,7 @@ it("Struggle: any pixel value goes, and the overlay counts the mess", async () =
   expect(onComplete).toHaveBeenCalledOnce();
 });
 
+// Plays every part in a row, which can take longer than the default 5 seconds.
 it("Fix: gaps, an odd size, columns and units", async () => {
   const onMistake = vi.fn();
   const onComplete = vi.fn();
@@ -71,6 +75,7 @@ it("Fix: gaps, an odd size, columns and units", async () => {
   await pick("1 column");
   await press("Check answer");
   await press("Continue");
+  expect(screen.getByText("Screen 2 of 3")).toHaveFocus();
   await pick("2 columns");
   await press("Check answer");
   await press("Continue");
@@ -96,7 +101,7 @@ it("Fix: gaps, an odd size, columns and units", async () => {
   expect(onComplete).not.toHaveBeenCalled();
   await press("Continue");
   expect(onComplete).toHaveBeenCalledOnce();
-});
+}, 20_000);
 
 it("draws the concept, before and after", async () => {
   if (!Before || !After) throw new Error("This level has its own comparison");
