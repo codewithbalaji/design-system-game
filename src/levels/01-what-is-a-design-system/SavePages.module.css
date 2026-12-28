@@ -1,0 +1,160 @@
+.plank {
+  padding: var(--plank-space-2);
+}
+
+.pages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--plank-space-2);
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  padding: 0;
+  border: 1px solid var(--plank-color-border);
+  border-radius: var(--plank-radius);
+  background: var(--plank-color-bg);
+  color: var(--plank-color-text);
+  font-family: inherit;
+  text-align: start;
+}
+
+.page:is(button) {
+  cursor: pointer;
+}
+
+.page[aria-pressed="true"] {
+  outline: 3px solid var(--plank-color-text);
+  outline-offset: -1px;
+}
+
+.page:focus-visible {
+  outline: 3px solid var(--plank-color-primary);
+  outline-offset: 3px;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--plank-space-1);
+  padding: var(--plank-space-1) var(--plank-space-2);
+  border-block-end: 1px solid var(--plank-color-border);
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+  background: var(--plank-color-surface);
+  font-size: var(--plank-text-caption);
+}
+
+.name {
+  font-weight: 600;
+}
+
+.tag {
+  color: var(--plank-color-text-muted);
+  font-size: 0.75rem;
+}
+
+.page[aria-pressed="true"] .tag {
+  color: var(--plank-color-text);
+  font-weight: 600;
+}
+
+.body {
+  display: grid;
+  gap: var(--plank-space-2);
+  padding: var(--plank-space-2);
+}
+
+.line {
+  inline-size: 85%;
+  block-size: var(--plank-space-2);
+  border-radius: var(--plank-radius-full);
+  background: var(--plank-color-surface);
+}
+
+.line + .line {
+  inline-size: 55%;
+}
+
+/* Keeps the page still while the button grows and shrinks. */
+.slot {
+  display: grid;
+  min-block-size: 3.5rem;
+  place-items: center end;
+}
+
+.save {
+  font-size: var(--plank-text-caption);
+  font-weight: 600;
+  line-height: var(--plank-line-tight);
+  white-space: nowrap;
+  transition:
+    background-color var(--ds-duration-slow) var(--ds-ease),
+    padding var(--ds-duration-slow) var(--ds-ease),
+    border-radius var(--ds-duration-slow) var(--ds-ease);
+}
+
+.arriving {
+  animation: arrive var(--ds-duration-slow) var(--ds-ease);
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+}
+
+/* What the player has decided so far. */
+.system {
+  display: grid;
+  gap: var(--plank-space-1);
+  margin-block-start: var(--plank-space-2);
+  padding: var(--plank-space-2) var(--plank-space-4);
+  border: 1px solid var(--plank-color-border);
+  border-radius: var(--plank-radius);
+  background: var(--plank-color-surface);
+  font-size: var(--plank-text-caption);
+}
+
+.systemName {
+  font-weight: 600;
+}
+
+.decisions {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--plank-space-1) var(--plank-space-4);
+}
+
+.piece {
+  color: var(--plank-color-text-muted);
+}
+
+.decision {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--plank-space-1);
+}
+
+.decision svg {
+  flex: none;
+  margin-block: calc((1lh - 1rem) / 2);
+}
+
+.undecided {
+  color: var(--plank-color-text-muted);
+}
+
+@container plank (width >= 34rem) {
+  .plank .pages {
+    gap: var(--plank-space-4);
+  }
+
+  .body {
+    padding: var(--plank-space-4);
+  }
+}

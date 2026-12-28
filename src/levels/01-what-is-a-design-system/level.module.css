@@ -1,0 +1,23 @@
+.settings {
+  display: grid;
+  gap: var(--ds-space-2);
+}
+
+.heading {
+  margin-block-end: var(--ds-space-1);
+  font-size: var(--ds-text-md);
+}
+
+.progress {
+  font-weight: var(--ds-weight-strong);
+}
+
+.part {
+  display: grid;
+  justify-items: start;
+  gap: var(--ds-space-4);
+}
+
+.part > :not(button) {
+  justify-self: stretch;
+}

@@ -1,0 +1,41 @@
+/* The three blues that were typed by hand in Plank. */
+.medium {
+  background: #2563eb;
+}
+
+.deep {
+  background: #1d4ed8;
+}
+
+.vivid {
+  background: #0000ff;
+}
+
+/* Paddings and corners that nobody agreed on. */
+.button {
+  color: #ffffff;
+}
+
+.paddingSmall {
+  padding: 3px 7px;
+}
+
+.paddingMedium {
+  padding: 8px 14px;
+}
+
+.paddingLarge {
+  padding: 13px 15px;
+}
+
+.cornersSquare {
+  border-radius: 0;
+}
+
+.cornersSoft {
+  border-radius: 8px;
+}
+
+.cornersRound {
+  border-radius: 99px;
+}
