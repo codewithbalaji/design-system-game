@@ -1,0 +1,24 @@
+/* What teams see after a surprise. Hardcoded on purpose. */
+.unstyled {
+  border: 1px solid #767676;
+  padding: 1px 6px;
+  background: #efefef;
+  color: #000000;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+}
+
+.missing {
+  inline-size: 100%;
+  padding: 4px 8px;
+  border: 2px dashed #b91c1c;
+  color: #b91c1c;
+  font-family: monospace;
+  font-size: 14px;
+}
+
+.unreadable[class] {
+  border-color: #374151;
+  background: #1f2937;
+  color: #374151;
+}

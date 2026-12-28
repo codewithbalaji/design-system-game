@@ -1,0 +1,317 @@
+/* Shell side */
+.figure {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-3);
+  position: relative;
+}
+
+.caption,
+.note {
+  color: var(--ds-color-text-muted);
+  font-size: var(--ds-text-sm);
+}
+
+.hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.reports {
+  display: grid;
+  gap: var(--ds-space-3);
+}
+
+.reports div {
+  padding: var(--ds-space-2) var(--ds-space-3);
+  border-inline-start: var(--ds-space-1) solid var(--ds-color-border);
+  background: var(--ds-color-surface);
+}
+
+.reports dt {
+  font-weight: var(--ds-weight-strong);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-4);
+}
+
+/* The concept picture */
+.visual {
+  display: grid;
+  gap: var(--ds-space-4);
+  padding: var(--ds-space-4);
+  border: var(--ds-border-width) solid var(--ds-color-edge);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-color-surface);
+}
+
+.version {
+  font-family: var(--ds-font-heading);
+  font-size: var(--ds-text-2xl);
+  font-weight: var(--ds-weight-heading);
+  line-height: var(--ds-line-tight);
+}
+
+.parts {
+  display: grid;
+  gap: var(--ds-space-3);
+}
+
+.part {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--ds-space-3);
+}
+
+.part dt {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  font-weight: var(--ds-weight-strong);
+}
+
+.digit {
+  display: grid;
+  place-content: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border: var(--ds-border-width) solid var(--ds-color-edge);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-color-surface-sunken);
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  gap: var(--ds-space-3);
+  padding-block-start: var(--ds-space-4);
+  border-block-start: var(--ds-border-width) solid var(--ds-color-border-subtle);
+  list-style: none;
+}
+
+.tools li {
+  display: grid;
+}
+
+/* Plank side */
+.window {
+  overflow: clip;
+  border: 1px solid var(--plank-color-border);
+  border-radius: var(--plank-radius);
+}
+
+.root {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--plank-space-4);
+  padding: var(--plank-space-4);
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--plank-space-4);
+  padding: var(--plank-space-2) var(--plank-space-4);
+  background: var(--plank-color-surface);
+}
+
+.teams {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--plank-space-4);
+}
+
+.team {
+  display: grid;
+  align-content: start;
+  gap: var(--plank-space-1);
+}
+
+.teamName,
+.muted,
+.teamNote {
+  font-size: var(--plank-text-caption);
+}
+
+.teamName,
+.muted {
+  color: var(--plank-color-text-muted);
+}
+
+.strong,
+.teamNote {
+  font-weight: 600;
+}
+
+.teamScreen {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--plank-space-2);
+  padding: var(--plank-space-4);
+  border: 1px solid var(--plank-color-border);
+  border-radius: var(--plank-radius);
+}
+
+.banner,
+.field {
+  inline-size: 100%;
+  padding: var(--plank-space-1) var(--plank-space-2);
+  font-size: var(--plank-text-caption);
+}
+
+.banner {
+  border-inline-start: var(--plank-space-1) solid var(--plank-color-primary);
+  background: var(--plank-color-surface);
+}
+
+.field {
+  border: 1px solid var(--plank-color-border);
+  border-radius: var(--plank-radius);
+}
+
+/* Room for the outline and the tooltip, so nothing jumps. */
+.buttonSlot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--plank-space-2);
+  padding: var(--plank-space-2);
+}
+
+.primary,
+.secondary,
+.quiet,
+.small {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--plank-space-2);
+  padding: var(--plank-space-2) var(--plank-space-4);
+  border: 1px solid var(--plank-color-primary);
+  border-radius: var(--plank-radius);
+  background: var(--plank-color-primary);
+  color: var(--plank-color-on-primary);
+  font-weight: 600;
+  line-height: var(--plank-line-tight);
+}
+
+.secondary {
+  border-color: var(--plank-color-border);
+  background: var(--plank-color-bg);
+  color: var(--plank-color-text);
+}
+
+.quiet {
+  border-color: var(--plank-color-border);
+  background: var(--plank-color-surface);
+  color: var(--plank-color-text-muted);
+}
+
+.small {
+  padding: var(--plank-space-1) var(--plank-space-2);
+  font-size: var(--plank-text-caption);
+}
+
+.outlined {
+  outline: 3px solid var(--plank-color-text);
+  outline-offset: 3px;
+}
+
+.tooltip {
+  padding: var(--plank-space-1) var(--plank-space-2);
+  border-radius: var(--plank-space-1);
+  background: var(--plank-color-text);
+  color: var(--plank-color-bg);
+  font-size: var(--plank-text-caption);
+}
+
+.code {
+  overflow-wrap: anywhere;
+  font-size: var(--plank-text-caption);
+}
+
+.tool {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--plank-space-2);
+  padding-block-end: var(--plank-space-4);
+}
+
+.tool + .tool {
+  padding-block-start: var(--plank-space-4);
+  border-block-start: 1px solid var(--plank-color-border);
+}
+
+.toolIcon {
+  display: flex;
+  padding-block-start: 2px;
+}
+
+.toolText {
+  display: grid;
+  gap: var(--plank-space-1);
+}
+
+.states {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--plank-space-2);
+}
+
+.proofs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--plank-space-2);
+}
+
+.proof {
+  display: grid;
+  align-content: start;
+  gap: var(--plank-space-2);
+  padding: var(--plank-space-2);
+  border: 1px dashed var(--plank-color-border);
+  border-radius: var(--plank-radius);
+}
+
+.proof[data-on="true"] {
+  border: 1px solid var(--plank-color-primary);
+}
+
+.sample {
+  display: grid;
+  place-content: center;
+  padding: var(--plank-space-4);
+  border-radius: var(--plank-space-1);
+}
+
+/* Side by side even on a phone, so the scene stays short and close to the controls. */
+@container plank (width < 28rem) {
+  .root {
+    padding: var(--plank-space-2);
+  }
+
+  .teams {
+    gap: var(--plank-space-2);
+  }
+
+  .teamScreen {
+    padding: var(--plank-space-2);
+  }
+
+  .teamScreen .buttonSlot {
+    padding: var(--plank-space-1);
+  }
+
+  .teamScreen :is(.primary, .secondary) {
+    padding: var(--plank-space-2);
+    font-size: var(--plank-text-caption);
+  }
+}
