@@ -1,0 +1,21 @@
+.root {
+  padding: var(--plank-space-4);
+  border: 1px solid var(--plank-color-border);
+  border-radius: var(--plank-radius);
+}
+
+.rules {
+  display: grid;
+  gap: var(--plank-space-6);
+  list-style: none;
+}
+
+.rule {
+  display: grid;
+  justify-items: start;
+  gap: var(--plank-space-2);
+}
+
+.rule > * {
+  max-inline-size: 100%;
+}
