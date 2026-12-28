@@ -126,7 +126,7 @@ describe("navigation", () => {
 describe("Home", () => {
   it("starts a new player at level 1", async () => {
     await open("/");
-    expect(link("Start")).toHaveAttribute("href", "/level/1");
+    expect(link("Start level 1")).toHaveAttribute("href", "/level/1");
     expect(
       screen.queryByRole("link", { name: "See what you built" }),
     ).toBeNull();
@@ -134,18 +134,18 @@ describe("Home", () => {
 
   it("continues at the next level", async () => {
     await open("/", { save: saveWithStars([3, 1]) });
-    expect(link("Continue")).toHaveAttribute("href", "/level/3");
+    expect(link("Continue with level 3")).toHaveAttribute("href", "/level/3");
   });
 
   it("leads to the finish when every level is done", async () => {
     await open("/", { save: saveWithStars(all(2)) });
-    expect(screen.queryByRole("link", { name: "Continue" })).toBeNull();
+    expect(screen.queryByRole("link", { name: /^Continue/ })).toBeNull();
     expect(link("See what you built")).toHaveAttribute("href", "/finish");
   });
 
   it("offers nothing to play in a build without levels", async () => {
     await open("/", { levels: [] });
-    expect(screen.queryByRole("link", { name: "Start" })).toBeNull();
+    expect(screen.queryByRole("link", { name: /^Start/ })).toBeNull();
     expect(
       screen.queryByRole("link", { name: "See what you built" }),
     ).toBeNull();
@@ -191,7 +191,7 @@ describe("Finish", () => {
     expect(screen.getByText("Chapter 2: The parts")).toBeVisible();
     expect(screen.getByText("1 of 3 done")).toBeVisible();
     expect(screen.queryByRole("figure")).toBeNull();
-    expect(link("Continue")).toHaveAttribute("href", "/level/5");
+    expect(link("Continue with level 5")).toHaveAttribute("href", "/level/5");
   });
 
   it("is not finished in a build without levels", async () => {

@@ -29,7 +29,9 @@ export function Home() {
           <div className={styles.actions}>
             {target && (
               <ButtonLink variant="primary" to={`/level/${target.levelId}`}>
-                {target.isStart ? appText.home.start : appText.home.continue}
+                {target.isStart
+                  ? appText.levels.start(target.levelId)
+                  : appText.levels.continue(target.levelId)}
               </ButtonLink>
             )}
             {isFinished && (

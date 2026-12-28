@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { Settings } from "lucide-react";
 import { Banner, Icon, Spinner } from "@/design-system/components";
 import { useGame } from "@/game/state/useGame";
+import { AppErrorBoundary } from "./AppErrorBoundary";
 import { GAME_TITLE } from "./config";
 import { appText } from "./text";
 import { FocusHeading } from "./FocusHeading";
@@ -38,10 +39,12 @@ export function AppLayout() {
       <SaveNotice />
       <main id="main" tabIndex={-1} className={styles.main}>
         {/* The key shows the loading state at once, not the old page. */}
-        <Suspense key={pathname} fallback={<PageLoading />}>
-          <Outlet />
-          {navigated && <FocusHeading />}
-        </Suspense>
+        <AppErrorBoundary key={pathname} page>
+          <Suspense fallback={<PageLoading />}>
+            <Outlet />
+            {navigated && <FocusHeading />}
+          </Suspense>
+        </AppErrorBoundary>
       </main>
     </div>
   );

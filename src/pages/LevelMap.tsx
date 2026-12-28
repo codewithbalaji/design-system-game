@@ -128,7 +128,7 @@ function LevelRow({ content }: { content: LevelContent }) {
       <Link className={styles.levelTitle} to={`/level/${content.id}`}>
         {title}
       </Link>
-      {record ? (
+      {record?.stars ? (
         <>
           <Badge tone="success" icon={Check}>
             {text.done}

@@ -12,6 +12,13 @@ export function useThemeSettings({
     const root = document.documentElement;
     setOrRemove(root, "data-theme", theme);
     setOrRemove(root, "data-reduced-motion", reducedMotion);
+    for (const scheme of ["light", "dark"]) {
+      const device = `(prefers-color-scheme: ${scheme})`;
+      const chosen = theme === scheme ? "all" : "not all";
+      document
+        .querySelector(`meta[name="theme-color"][data-scheme="${scheme}"]`)
+        ?.setAttribute("media", theme === "system" ? device : chosen);
+    }
   }, [theme, reducedMotion]);
 }
 

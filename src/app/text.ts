@@ -24,9 +24,11 @@ export const appText = {
     body: "Your saved progress is safe. Reload the page to continue.",
     action: "Reload the page",
   },
+  pageCrash: {
+    title: "This page didn't open",
+    body: "Your progress is safe. Check your connection, then reload the page.",
+  },
   home: {
-    start: "Start",
-    continue: "Continue",
     allLevels: "See all levels",
     finish: "See what you built",
     plank: "Plank right now",

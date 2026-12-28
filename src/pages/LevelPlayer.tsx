@@ -27,8 +27,8 @@ export function LevelPlayer() {
 }
 
 function OpenLevel({ entry }: Parameters<typeof LevelShell>[0]) {
-  const { id, title, concept } = entry.content;
-  usePageMeta(appText.levels.level(id, title), `${title} ${concept.name}`);
+  const { id, title, takeaway } = entry.content;
+  usePageMeta(appText.levels.level(id, title), takeaway);
   return <LevelShell entry={entry} />;
 }
 
