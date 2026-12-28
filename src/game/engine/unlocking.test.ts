@@ -69,8 +69,11 @@ describe("firstBlockingLevel", () => {
     expect(firstBlockingLevel(ids, saveWith({ 1: 2 }), 9)).toBe(2);
   });
 
-  it("looks past later levels finished with unlockAll", () => {
-    expect(firstBlockingLevel(ids, saveWith({ 1: 1, 5: 3 }), 5)).toBe(2);
+  it("keeps levels finished with unlockAll open", () => {
+    const save = saveWith({ 1: 1, 5: 3 });
+    expect(isUnlocked(ids, save, 5)).toBe(true);
+    expect(firstBlockingLevel(ids, save, 5)).toBeNull();
+    expect(firstBlockingLevel(ids, save, 9)).toBeNull();
   });
 
   it("is null for an open or unknown level", () => {

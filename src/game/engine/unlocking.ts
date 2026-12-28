@@ -13,6 +13,8 @@ export function isUnlocked(
   const index = levelIds.indexOf(id);
   if (index === -1) return false;
   if (index === 0 || save.settings.unlockAll) return true;
+  // A finished level stays open, also after "Unlock all" is turned off.
+  if (isCompleted(save, id)) return true;
   const previous = levelIds[index - 1];
   return previous !== undefined && isCompleted(save, previous);
 }
