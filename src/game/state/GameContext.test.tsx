@@ -153,6 +153,34 @@ describe("GameProvider", () => {
     expect(result.current.health.consistency).toBe(20);
   });
 
+  it("takes progress from another tab without losing it or writing back", () => {
+    const { result } = renderGame();
+    act(() => {
+      result.current.startLevel(2);
+    });
+    const text = JSON.stringify({
+      ...createDefaultSave(),
+      levels: { 1: { stars: 3, completedAt: "2026-01-01T00:00:00.000Z" } },
+    });
+    localStorage.setItem(SAVE_KEY, text);
+    act(() => {
+      window.dispatchEvent(
+        new StorageEvent("storage", {
+          key: SAVE_KEY,
+          newValue: text,
+          storageArea: localStorage,
+        }),
+      );
+    });
+    expect(result.current.save.current?.levelId).toBe(2);
+    expect(localStorage.getItem(SAVE_KEY)).toBe(text);
+
+    act(() => {
+      result.current.updateSettings({ theme: "dark" });
+    });
+    expect(loadSave(localStorage).save.levels[1]?.stars).toBe(3);
+  });
+
   it("keeps action functions the same between renders", () => {
     const { result } = renderGame();
     const { startLevel, completeFix } = result.current;

@@ -10,9 +10,11 @@ import {
 import { gameReducer, type GameAction } from "@/game/engine/gameReducer";
 import { plankHealth } from "@/game/engine/health";
 import { completedLevelIds } from "@/game/engine/unlocking";
+import { parseSave } from "@/game/storage/parseSave";
 import {
   getBrowserStorage,
   loadSave,
+  SAVE_KEY,
   writeSave,
   type LoadStatus,
 } from "@/game/storage/storage";
@@ -62,6 +64,8 @@ interface ProviderState {
   notice: GameNotice | null;
   /** The storage notice appears once per visit, also after it is dismissed. */
   storageNoticeShown: boolean;
+  /** The last save taken from another tab. It is already stored. */
+  synced: SaveData | null;
 }
 
 type ProviderAction =
@@ -83,7 +87,9 @@ function providerReducer(
       };
     default: {
       const save = gameReducer(state.save, action);
-      return save === state.save ? state : { ...state, save };
+      if (save === state.save) return state;
+      const synced = action.type === "syncSave" ? save : state.synced;
+      return { ...state, save, synced };
     }
   }
 }
@@ -107,20 +113,36 @@ export function GameProvider({ children, levels, storage }: GameProviderProps) {
     const store = storage ?? getBrowserStorage();
     return { store, loaded: loadSave(store) };
   });
-  const [{ save, notice }, dispatch] = useReducer(providerReducer, {
+  const [{ save, notice, synced }, dispatch] = useReducer(providerReducer, {
     save: loaded.save,
     notice: NOTICES[loaded.status],
     storageNoticeShown: loaded.status === "unavailable",
+    synced: null,
   });
 
   const lastSeenSave = useRef(loaded.save);
   useEffect(() => {
     if (save === lastSeenSave.current) return;
     lastSeenSave.current = save;
+    // Writing it back would make two open tabs answer each other forever.
+    if (save === synced) return;
     // An unread or not backed up save may still be there: leave it alone.
     if (loaded.status === "unavailable") return;
     if (!writeSave(save, store)) dispatch({ type: "writeFailed" });
-  }, [save, store, loaded]);
+  }, [save, synced, store, loaded]);
+
+  useEffect(() => {
+    const onStorage = ({ key, newValue, storageArea }: StorageEvent) => {
+      if (storageArea !== store || key !== SAVE_KEY || newValue === null)
+        return;
+      const result = parseSave(newValue);
+      if (result.ok) dispatch({ type: "syncSave", save: result.save });
+    };
+    window.addEventListener("storage", onStorage);
+    return () => {
+      window.removeEventListener("storage", onStorage);
+    };
+  }, [store]);
 
   useThemeSettings(save.settings);
 

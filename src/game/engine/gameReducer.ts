@@ -11,6 +11,7 @@ export type GameAction =
   | { type: "completeFix"; override?: Stars; now: string }
   | { type: "finishLevel" }
   | { type: "updateSettings"; patch: Partial<Settings> }
+  | { type: "syncSave"; save: SaveData }
   | { type: "replaceSave"; save: SaveData }
   | { type: "reset" };
 
@@ -46,6 +47,10 @@ export function gameReducer(save: SaveData, action: GameAction): SaveData {
 
     case "updateSettings":
       return updateSettings(save, action.patch);
+
+    case "syncSave":
+      // Another tab saved. Take its progress, but keep playing this attempt.
+      return { ...action.save, current: save.current };
 
     case "replaceSave":
       return action.save;
