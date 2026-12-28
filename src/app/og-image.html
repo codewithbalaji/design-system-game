@@ -1,0 +1,110 @@
+<!doctype html>
+<!-- Source of public/og.png. docs/deployment.md has the command that renders it. -->
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Link preview image</title>
+    <link rel="stylesheet" href="../design-system/base.css" />
+    <style>
+      body {
+        display: grid;
+        grid-template-columns: 1fr 470px;
+        align-items: center;
+        gap: 56px;
+        width: 1200px;
+        height: 630px;
+        min-height: 0;
+        padding: 0 72px;
+        overflow: hidden;
+      }
+
+      h1 {
+        font-size: 92px;
+        line-height: 0.98;
+        letter-spacing: -0.03em;
+      }
+
+      p {
+        margin-top: 32px;
+        max-width: 20ch;
+        font-size: 32px;
+        line-height: 1.35;
+      }
+
+      .board {
+        display: grid;
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 26px;
+        padding: 40px 32px;
+        background: var(--ds-color-surface);
+        border: 4px solid var(--ds-color-edge);
+        border-radius: 24px;
+        box-shadow: 0 10px 0 var(--ds-color-edge);
+      }
+
+      .mess {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        color: white;
+        font-size: 26px;
+        font-weight: 600;
+      }
+
+      .mess span:nth-child(1) {
+        padding: 10px 26px;
+        background: #2563eb;
+        border-radius: 4px;
+      }
+
+      .mess span:nth-child(2) {
+        padding: 22px 30px;
+        background: #1d4ed8;
+        border-radius: 99px;
+        font-size: 30px;
+      }
+
+      .mess span:nth-child(3) {
+        padding: 6px 14px;
+        background: #0000ff;
+        font-weight: 400;
+        font-size: 22px;
+      }
+
+      svg {
+        width: 44px;
+        height: 60px;
+        fill: none;
+        stroke: var(--ds-color-edge);
+        stroke-width: 5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .fixed {
+        padding: 24px 48px;
+        background: var(--ds-color-accent);
+        color: var(--ds-color-on-accent);
+        border: 4px solid var(--ds-color-edge);
+        border-radius: 20px;
+        box-shadow: 0 8px 0 var(--ds-color-edge);
+        font-size: 36px;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      <h1>Design System Game</h1>
+      <p>Fix a messy product. Learn what design systems are for.</p>
+    </div>
+    <div class="board">
+      <div class="mess">
+        <span>Save</span><span>Submit</span><span>OK</span>
+      </div>
+      <svg viewBox="0 0 44 60"><path d="M22 4v50M6 38l16 16 16-16" /></svg>
+      <span class="fixed">Save changes</span>
+    </div>
+  </body>
+</html>
