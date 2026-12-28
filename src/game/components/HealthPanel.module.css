@@ -1,0 +1,21 @@
+.root {
+  display: grid;
+  gap: var(--ds-space-4);
+}
+
+.title {
+  font-size: var(--ds-text-md);
+}
+
+.note,
+.change {
+  color: var(--ds-color-text-muted);
+  font-size: var(--ds-text-sm);
+}
+
+.change {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+  margin-block-start: var(--ds-space-1);
+}

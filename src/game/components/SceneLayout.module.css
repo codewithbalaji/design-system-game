@@ -1,0 +1,56 @@
+.root,
+.side,
+.controls,
+.instructions,
+.extras {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--ds-space-4);
+}
+
+.root {
+  gap: var(--ds-space-6);
+}
+
+.instructions {
+  gap: var(--ds-space-2);
+  max-inline-size: var(--ds-measure);
+}
+
+.scene {
+  min-inline-size: 0;
+}
+
+/* Stretching every control to the full width would hide which one matters. */
+.controls > :is(button, a) {
+  justify-self: start;
+}
+
+.side {
+  gap: var(--ds-space-6);
+}
+
+.extras {
+  padding-block-start: var(--ds-space-4);
+  border-block-start: var(--ds-border-width) solid var(--ds-color-border-subtle);
+}
+
+@media (width >= 900px) {
+  .root {
+    grid-template: auto 1fr / minmax(0, 3fr) minmax(20rem, 2fr);
+    gap: var(--ds-space-6) var(--ds-space-8);
+  }
+
+  .scene {
+    grid-area: 1 / 1 / span 2;
+  }
+
+  .instructions {
+    grid-area: 1 / 2;
+  }
+
+  .side {
+    grid-area: 2 / 2;
+  }
+}
