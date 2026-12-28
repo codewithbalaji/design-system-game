@@ -3,6 +3,21 @@ export const GAME_TITLE = "Design System Game";
 export const GAME_PITCH =
   "Fix a messy product, one problem at a time, and learn what design systems are for.";
 
+/**
+ * The public address, such as "https://play.example.com", without a slash at
+ * the end. Null until the owner picks one. Link previews and the sitemap need
+ * it. This is the only place to set it: see docs/deployment.md.
+ */
+export const SITE_URL: string | null = null;
+
+/** Public design systems to explore after the game. */
+export const REAL_SYSTEMS = [
+  { name: "Material Design", url: "https://m3.material.io/" },
+  { name: "Carbon", url: "https://carbondesignsystem.com/" },
+  { name: "Polaris", url: "https://polaris.shopify.com/" },
+  { name: "Atlassian Design System", url: "https://atlassian.design/" },
+] as const;
+
 export const CHAPTERS = [
   {
     id: 1,

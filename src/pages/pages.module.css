@@ -50,10 +50,69 @@
   gap: var(--ds-space-4);
 }
 
+.mapHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ds-space-2) var(--ds-space-6);
+}
+
+.progressLine {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-1) var(--ds-space-4);
+  font-size: var(--ds-text-sm);
+  font-weight: var(--ds-weight-strong);
+}
+
+.starTotal {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+}
+
+.starTotal[data-size="lg"] {
+  font-family: var(--ds-font-heading);
+  font-size: var(--ds-text-xl);
+  font-weight: var(--ds-weight-heading);
+}
+
+.mapNext {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-3) var(--ds-space-6);
+  margin-block-start: var(--ds-space-6);
+}
+
+.map,
+.chapters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-8);
+}
+
+.map {
+  margin-block-start: var(--ds-space-8);
+}
+
+@media (width >= 900px) {
+  .map {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    gap: var(--ds-space-12);
+  }
+
+  .health {
+    position: sticky;
+    inset-block-start: var(--ds-space-6);
+    align-self: start;
+  }
+}
+
 .chapter {
   display: grid;
   gap: var(--ds-space-2);
-  margin-block-start: var(--ds-space-8);
 }
 
 .levelList {
@@ -109,7 +168,72 @@
 
 .settings {
   max-width: 32rem;
-  gap: var(--ds-space-8);
+  gap: var(--ds-space-12);
+}
+
+.block,
+.settingsGroup {
+  display: grid;
+  align-content: start;
+  gap: var(--ds-space-4);
+}
+
+.settingsGroup {
+  gap: var(--ds-space-6);
+}
+
+/* An empty message area takes no space, but stays on the page to be announced. */
+.settingsMessage:empty {
+  margin-block-start: calc(-1 * var(--ds-space-6));
+}
+
+.finish,
+.finishColumns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--ds-space-12);
+}
+
+@media (width >= 900px) {
+  .finishColumns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.prose {
+  max-width: 48ch;
+  font-size: var(--ds-text-lg);
+}
+
+.smallHeading {
+  font-size: var(--ds-text-md);
+}
+
+.linkList {
+  list-style: none;
+}
+
+.listLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ds-touch-target);
+  color: var(--ds-color-text);
+  font-weight: var(--ds-weight-strong);
+  text-underline-offset: 0.2em;
+}
+
+.chaptersLeft {
+  display: grid;
+  gap: var(--ds-space-2);
+  list-style: none;
+}
+
+.chaptersLeft li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--ds-space-3);
 }
 
 .message {

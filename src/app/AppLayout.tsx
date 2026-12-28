@@ -1,14 +1,18 @@
-import { Link, Outlet } from "react-router";
+import { Suspense, useState } from "react";
+import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { Settings } from "lucide-react";
-import { Banner, Icon } from "@/design-system/components";
+import { Banner, Icon, Spinner } from "@/design-system/components";
 import { useGame } from "@/game/state/useGame";
 import { GAME_TITLE } from "./config";
 import { appText } from "./text";
-import { useFocusHeadingOnNavigation } from "./usePageMeta";
+import { FocusHeading } from "./FocusHeading";
 import styles from "./AppLayout.module.css";
 
 export function AppLayout() {
-  useFocusHeadingOnNavigation();
+  const { pathname } = useLocation();
+  const [firstPath] = useState(pathname);
+  const [navigated, setNavigated] = useState(false);
+  if (!navigated && pathname !== firstPath) setNavigated(true);
   return (
     <div className={styles.app}>
       <a className={styles.skipLink} href="#main">
@@ -19,20 +23,35 @@ export function AppLayout() {
           {GAME_TITLE}
         </Link>
         <nav aria-label={appText.nav.label} className={styles.nav}>
-          <Link className={styles.navLink} to="/levels">
+          <NavLink className={styles.navLink} to="/levels">
             {appText.nav.levels}
-          </Link>
-          <Link className={styles.navLink} to="/settings">
+          </NavLink>
+          <NavLink className={styles.navLink} to="/handbook">
+            {appText.nav.handbook}
+          </NavLink>
+          <NavLink className={styles.navLink} to="/settings">
             <Icon icon={Settings} />
             <span className={styles.navText}>{appText.nav.settings}</span>
-          </Link>
+          </NavLink>
         </nav>
       </header>
       <SaveNotice />
       <main id="main" tabIndex={-1} className={styles.main}>
-        <Outlet />
+        {/* The key shows the loading state at once, not the old page. */}
+        <Suspense key={pathname} fallback={<PageLoading />}>
+          <Outlet />
+          {navigated && <FocusHeading />}
+        </Suspense>
       </main>
     </div>
+  );
+}
+
+function PageLoading() {
+  return (
+    <p role="status" className={styles.loading}>
+      <Spinner /> {appText.loading}
+    </p>
   );
 }
 

@@ -50,10 +50,21 @@
   text-underline-offset: 0.25em;
 }
 
+.navLink[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.35em;
+}
+
 /* Only the icon fits next to the title on a phone. The name stays for screen readers. */
 @media (width < 480px) {
-  .navLink {
-    justify-content: center;
+  .nav {
+    inline-size: 100%;
+  }
+
+  .navLink:last-child {
+    margin-inline-start: auto;
+    justify-content: end;
   }
 
   .navText {
@@ -68,6 +79,13 @@
 
 .main {
   padding-block: var(--ds-space-6) var(--ds-space-16);
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  min-height: 50dvh;
 }
 
 .main:focus {

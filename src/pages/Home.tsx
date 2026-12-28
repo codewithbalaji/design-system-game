@@ -1,5 +1,6 @@
 import { ButtonLink } from "@/design-system/components";
 import { GAME_PITCH, GAME_TITLE } from "@/app/config";
+import { summarizeProgress } from "@/app/progress";
 import { appText } from "@/app/text";
 import { usePageMeta } from "@/app/usePageMeta";
 import { resumeTarget } from "@/game/engine/unlocking";
@@ -15,6 +16,8 @@ export function Home() {
     save,
   );
 
+  const { isFinished } = summarizeProgress(levels, save);
+
   return (
     <div className={styles.home}>
       <div className={styles.pitch}>
@@ -27,6 +30,14 @@ export function Home() {
             {target && (
               <ButtonLink variant="primary" to={`/level/${target.levelId}`}>
                 {target.isStart ? appText.home.start : appText.home.continue}
+              </ButtonLink>
+            )}
+            {isFinished && (
+              <ButtonLink
+                variant={target ? "secondary" : "primary"}
+                to="/finish"
+              >
+                {appText.home.finish}
               </ButtonLink>
             )}
             <ButtonLink to="/levels">{appText.home.allLevels}</ButtonLink>

@@ -8,6 +8,8 @@ export function NotFound() {
   usePageMeta(text.title);
   return (
     <div className={styles.message}>
+      {/* The host answers every address with the app, so say it here. */}
+      <meta name="robots" content="noindex" />
       <h1 tabIndex={-1}>{text.title}</h1>
       <p>{text.body}</p>
       <ButtonLink variant="primary" to="/">
