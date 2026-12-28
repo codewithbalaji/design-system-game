@@ -48,6 +48,10 @@ h3 {
   font-weight: var(--ds-weight-heading);
   line-height: var(--ds-line-tight);
   text-wrap: balance;
+
+  /* Long words break instead of causing sideways scroll with enlarged text. */
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 button,
