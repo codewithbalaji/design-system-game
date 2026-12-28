@@ -333,6 +333,8 @@ export const reviewText = {
   suggest: (month: number, chosen: string, better: string) =>
     `Month ${month} cost you the most: “${chosen}”. Try “${better}” instead.`,
   again: "Play the six months again",
+  below:
+    "Below, look back at each decision and see how teams keep a system running.",
   finish: "Finish",
   chart: {
     title: "Adoption and trust by month (simulated)",

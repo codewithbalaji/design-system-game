@@ -62,12 +62,7 @@ export function Review({ choices, onAgain, onFinish }: ReviewProps) {
                 )}
               </Banner>
             )}
-            <div className={styles.actions}>
-              <Button variant="primary" onClick={onFinish}>
-                {text.finish}
-              </Button>
-              <Button onClick={onAgain}>{text.again}</Button>
-            </div>
+            <p>{text.below}</p>
           </>
         }
       />
@@ -101,6 +96,12 @@ export function Review({ choices, onAgain, onFinish }: ReviewProps) {
           ))}
         </ul>
       </section>
+      <div className={styles.actions}>
+        <Button variant="primary" onClick={onFinish}>
+          {text.finish}
+        </Button>
+        <Button onClick={onAgain}>{text.again}</Button>
+      </div>
     </div>
   );
 }

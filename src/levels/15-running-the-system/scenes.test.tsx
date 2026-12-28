@@ -77,6 +77,13 @@ describe("the six months", { timeout: 15_000 }, () => {
     expect(within(table).getByRole("row", { name: "6 60 100" })).toBeVisible();
     expect(screen.queryByText(reviewText.suggestTitle)).toBeNull();
     await expectNoAxeViolations(container);
+    // Finishing comes after the last teaching card, so nobody skips it unseen.
+    const lastCard = screen.getByText(reviewText.cards[2]?.title ?? "");
+    expect(
+      lastCard.compareDocumentPosition(
+        screen.getByRole("button", { name: reviewText.finish }),
+      ),
+    ).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
     await press(reviewText.finish);
     expect(onComplete).toHaveBeenCalledExactlyOnceWith({ stars: 3 });
     expect(onMistake).not.toHaveBeenCalled();
