@@ -32,6 +32,13 @@
   max-block-size: 42rem;
 }
 
+/* On small screens the page stacks, so keep what follows the preview close. */
+@media (width < 900px) {
+  .viewport {
+    max-block-size: 26rem;
+  }
+}
+
 .description {
   position: absolute;
   inline-size: 1px;
