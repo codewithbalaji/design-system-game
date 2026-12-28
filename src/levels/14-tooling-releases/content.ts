@@ -27,7 +27,7 @@ export const content: LevelContent = {
     question: "You add an optional prop and nothing else changes. Release:",
     correct: "Minor",
     wrong: ["Patch", "Major"],
-    why: "Something new was added and nothing existing changed, so everyone can update safely.",
+    why: "The prop is a new setting that teams can leave out. Nothing existing changed, so everyone can update safely.",
   },
   code: [
     {
@@ -181,9 +181,24 @@ export const releaseText = {
   ] satisfies (Choice & { value: ReleaseId })[],
   changes: [
     { id: "outline", label: "Fix a missing focus outline" },
-    { id: "icon", label: "Add an optional icon prop" },
-    { id: "rename", label: "Rename variant to kind" },
-    { id: "default", label: "Change the default from primary to secondary" },
+    {
+      id: "icon",
+      label: "Add an optional icon prop",
+      detail:
+        "A prop is a setting of a component. Optional means teams can leave it out.",
+    },
+    {
+      id: "rename",
+      label: "Rename variant to kind",
+      detail:
+        "variant is the setting that picks a button's look, such as primary or secondary. Every team uses that name.",
+    },
+    {
+      id: "default",
+      label: "Change the default from primary to secondary",
+      detail:
+        "The default is the look a button gets when a team doesn't set variant.",
+    },
     { id: "tooltip", label: "Add a new Tooltip component" },
     { id: "banner", label: "Remove the old Banner" },
   ] satisfies (Item & { id: ChangeId })[],
@@ -398,7 +413,7 @@ export const checklistText = {
 export type StepId = "announce" | "together" | "guide" | "remove";
 export const breakingText = {
   instructions:
-    "The setting variant must be renamed to kind. That breaks every team, so plan it. Put the steps in order.",
+    "Button's variant setting, which picks its look, must be renamed to kind. That breaks every team, so plan it. Put the steps in order.",
   legend: "What happens first, next and last?",
   steps: [
     { id: "guide", label: "Publish a migration guide" },
@@ -412,7 +427,7 @@ export const breakingText = {
   answer: ["announce", "together", "guide", "remove"] as StepId[],
   /** By the number of steps that are right from the start. */
   wrong: [
-    "Billing learns about the change from its own broken plans. Tell people first, so they can prepare and object.",
+    "Billing learns about the change from its own broken screens. Tell people first, so they can prepare and object.",
     "Mobile knows a change is coming but has nothing to move to yet. Let the old and the new work side by side before anything else.",
     "The old name is gone, and Billing is still using it. Nobody showed them how to move. Publish the guide before you remove anything.",
   ],
@@ -426,6 +441,6 @@ export const breakingText = {
     2: "Broken: both teams still used the old name.",
     solved: "Both teams moved to kind before variant was removed.",
   },
-  oldName: 'variant="primary"',
-  newName: 'kind="primary"',
+  oldName: "variant: primary",
+  newName: "kind: primary",
 };
