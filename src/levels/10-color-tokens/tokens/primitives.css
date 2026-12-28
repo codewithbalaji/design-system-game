@@ -1,0 +1,12 @@
+/* Raw values with no job, as used in the broken state of level 10. Hex values from SPEC section 8. */
+.plank {
+  --plank-raw-white: #ffffff;
+  --plank-raw-gray-100: #f3f4f6;
+  --plank-raw-gray-400: #9ca3af;
+  --plank-raw-gray-600: #4b5563;
+  --plank-raw-gray-700: #374151;
+  --plank-raw-gray-900: #111827;
+  --plank-raw-red-300: #fca5a5;
+  --plank-raw-red-700: #b91c1c;
+  --plank-raw-blue-600: #2563eb;
+}

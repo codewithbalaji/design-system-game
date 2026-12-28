@@ -1,0 +1,211 @@
+/* Around Plank: the game's own controls and readout. */
+.scene,
+.concept {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-4);
+}
+
+.table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--ds-text-sm);
+}
+
+.table caption {
+  padding-block-end: var(--ds-space-1);
+  font-weight: var(--ds-weight-strong);
+  text-align: start;
+}
+
+.table th,
+.table td {
+  padding: var(--ds-space-1) var(--ds-space-2) var(--ds-space-1) 0;
+  border-block-end: 1px solid var(--ds-color-border-subtle);
+  font-weight: var(--ds-weight-regular);
+  text-align: start;
+  vertical-align: top;
+}
+
+.table thead th {
+  font-weight: var(--ds-weight-strong);
+}
+
+.minimum {
+  color: var(--ds-color-text-muted);
+  white-space: nowrap;
+}
+
+.ratio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.passes {
+  color: var(--ds-color-success);
+}
+
+.fails {
+  color: var(--ds-color-danger);
+  font-weight: var(--ds-weight-strong);
+}
+
+/* Inside Plank */
+.window {
+  padding: var(--plank-space-4);
+  border: 1px solid var(--plank-color-border);
+  border-radius: var(--plank-radius);
+}
+
+.card {
+  display: grid;
+  gap: var(--plank-space-4);
+  padding: var(--plank-space-4);
+  border-radius: var(--plank-radius);
+  background: var(--plank-color-surface);
+}
+
+.title {
+  font-size: var(--plank-text-heading);
+  font-weight: 600;
+  line-height: var(--plank-line-tight);
+}
+
+.field {
+  display: grid;
+  gap: var(--plank-space-1);
+}
+
+.label,
+.caption {
+  font-size: var(--plank-text-caption);
+}
+
+.input {
+  padding: var(--plank-space-2);
+  border: 2px solid;
+  border-radius: var(--plank-radius);
+}
+
+.message,
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--plank-space-1);
+  font-size: var(--plank-text-caption);
+}
+
+.message svg,
+.status svg {
+  flex: none;
+}
+
+.large {
+  gap: var(--plank-space-2);
+  font-size: var(--plank-text-body);
+}
+
+.danger {
+  color: var(--plank-color-danger);
+}
+
+.button {
+  justify-self: start;
+  padding: var(--plank-space-2) var(--plank-space-4);
+  border-radius: var(--plank-radius);
+  font-weight: 600;
+}
+
+.code {
+  font-size: var(--plank-text-caption);
+  overflow-wrap: anywhere;
+}
+
+.views {
+  display: grid;
+  gap: var(--plank-space-4);
+}
+
+.view {
+  padding: var(--plank-space-4);
+  border-radius: var(--plank-radius);
+  background: var(--plank-color-surface);
+}
+
+.viewLabel {
+  margin-block-end: var(--plank-space-2);
+  color: var(--plank-color-text-muted);
+  font-size: var(--plank-text-caption);
+}
+
+.tasks {
+  display: grid;
+  gap: var(--plank-space-2);
+  list-style: none;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: var(--plank-space-1) var(--plank-space-2);
+}
+
+.status {
+  flex: none;
+  min-inline-size: 4.5rem;
+  font-weight: 600;
+}
+
+.dotBox {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--plank-space-6);
+  block-size: var(--plank-space-6);
+}
+
+/* Concept visual */
+.chain {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  gap: var(--plank-space-1) var(--plank-space-2);
+  align-items: center;
+  margin: 0;
+  padding: var(--plank-space-4);
+  border-radius: var(--plank-radius);
+  background: var(--plank-color-surface);
+}
+
+.chain dt {
+  color: var(--plank-color-text-muted);
+  font-size: var(--plank-text-caption);
+}
+
+.chain div {
+  display: grid;
+  gap: var(--plank-space-1);
+}
+
+.chain dd {
+  display: flex;
+  align-items: center;
+  gap: var(--plank-space-2);
+  min-block-size: var(--plank-space-8);
+}
+
+.swatch {
+  flex: none;
+  inline-size: var(--plank-space-4);
+  block-size: var(--plank-space-4);
+  border: 1px solid var(--plank-color-border);
+  border-radius: var(--plank-space-1);
+}
+
+.mode {
+  margin-block-end: var(--plank-space-2);
+  font-weight: 600;
+}
