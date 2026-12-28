@@ -4,6 +4,11 @@
   "private": true,
   "description": "A browser game that teaches design systems to complete beginners.",
   "type": "module",
+  "sideEffects": [
+    "**/*.css",
+    "./src/main.tsx",
+    "./src/app/noEval.ts"
+  ],
   "packageManager": "pnpm@12.31.0",
   "engines": {
     "node": ">=26.0.0 <27"
