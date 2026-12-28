@@ -45,6 +45,10 @@
     translate: 0 -1px;
     box-shadow: 0 calc(var(--ds-edge) + 1px) 0 var(--ds-color-edge);
   }
+
+  .secondary:hover::after {
+    inset-block-end: calc(-1 * (var(--ds-edge) + var(--ds-border-width) + 1px));
+  }
 }
 
 .root:active {
