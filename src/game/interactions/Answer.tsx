@@ -24,7 +24,8 @@ export interface AnswerProps {
 /**
  * When to use: under the options of a question. "Check answer" keeps its place
  * and focus while the player tries. After a correct answer "Continue" takes the
- * focus. It sits below the feedback, so a double click can't skip that.
+ * focus. It sits below the feedback and ignores a held key, so a double click or
+ * a long press can't skip that.
  */
 export function Answer({ feedback, ready, onCheck, onContinue }: AnswerProps) {
   const solved = feedback?.correct === true;
@@ -43,7 +44,14 @@ export function Answer({ feedback, ready, onCheck, onContinue }: AnswerProps) {
 
 export function Continue({ onClick }: { onClick: () => void }) {
   return (
-    <Button variant="primary" autoFocus onClick={onClick}>
+    <Button
+      variant="primary"
+      autoFocus
+      onClick={onClick}
+      onKeyDown={(event) => {
+        if (event.repeat) event.preventDefault();
+      }}
+    >
       {text.next}
     </Button>
   );
