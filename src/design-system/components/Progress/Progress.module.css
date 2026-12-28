@@ -87,3 +87,18 @@
     white-space: nowrap;
   }
 }
+
+/* Very narrow, or enlarged text: the steps wrap instead of overlapping. */
+@container (inline-size < 18rem) {
+  .root {
+    flex-wrap: wrap;
+  }
+
+  .step {
+    flex: none;
+  }
+
+  .step + .step::before {
+    display: none;
+  }
+}

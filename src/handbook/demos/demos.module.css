@@ -69,6 +69,7 @@
 
 .carousel {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--ds-space-3);
 }
@@ -78,7 +79,8 @@
   align-content: center;
   justify-items: center;
   gap: var(--ds-space-1);
-  width: 10rem;
+  flex: 0 1 10rem;
+  min-width: 0;
   max-width: 100%;
   min-height: 7rem;
   padding: var(--ds-space-3);
