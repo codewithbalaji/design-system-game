@@ -1,0 +1,315 @@
+/* Shell side: figure, caption and the simulated keys */
+.figure {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-3);
+}
+
+.caption,
+.note {
+  color: var(--ds-color-text-muted);
+  font-size: var(--ds-text-sm);
+}
+
+.hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.message {
+  /* Two lines on a phone, so the keys stay put. */
+  min-block-size: calc(2lh + 2 * var(--ds-space-2));
+  padding: var(--ds-space-2) var(--ds-space-3);
+  border-inline-start: var(--ds-space-1) solid var(--ds-color-border);
+  background: var(--ds-color-surface);
+}
+
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-4);
+  padding-block-end: var(--ds-space-1);
+}
+
+.log {
+  padding: var(--ds-space-3) var(--ds-space-4);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-color-surface);
+}
+
+.log ul {
+  padding: 0;
+  list-style: none;
+}
+
+.logTitle {
+  font-size: var(--ds-text-md);
+}
+
+/* Plank side */
+.window {
+  overflow: clip;
+  border: 1px solid var(--plank-color-border);
+  border-radius: var(--plank-radius);
+}
+
+.screen,
+.page,
+.needs,
+.api,
+.states {
+  display: grid;
+  justify-items: start;
+  gap: var(--plank-space-4);
+  padding: var(--plank-space-4);
+}
+
+.title {
+  font-size: var(--plank-text-heading);
+  font-weight: 600;
+  line-height: var(--plank-line-tight);
+}
+
+.heading,
+.strong {
+  font-weight: 600;
+}
+
+.muted {
+  color: var(--plank-color-text-muted);
+  font-size: var(--plank-text-caption);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--plank-space-2) var(--plank-space-4);
+}
+
+.receipt {
+  padding: var(--plank-space-2);
+  border: 1px dashed var(--plank-color-danger);
+  color: var(--plank-color-danger);
+  font-size: var(--plank-text-caption);
+}
+
+.payButton,
+.stateButton,
+.plain,
+.danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--plank-space-2);
+  padding: var(--plank-space-2) var(--plank-space-4);
+  border: 1px solid var(--plank-color-primary);
+  border-radius: var(--plank-radius);
+  background: var(--plank-color-primary);
+  color: var(--plank-color-on-primary);
+  font-family: inherit;
+  font-weight: 600;
+}
+
+.payButton {
+  min-block-size: 2.75rem;
+  min-inline-size: 9rem;
+  cursor: pointer;
+}
+
+.payButton[data-status="paying"],
+.payButton[data-status="paid"],
+.stateButton[data-state="loading"],
+.stateButton[data-state="disabled"] {
+  border-color: var(--plank-color-border);
+  background: var(--plank-color-surface);
+  color: var(--plank-color-text-muted);
+  cursor: default;
+}
+
+.stateButton[data-state="disabled"] {
+  border-style: dashed;
+}
+
+.stateButton[data-state="hover"] {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.stateButton[data-state="active"] {
+  scale: 0.94;
+  box-shadow: inset 0 0 0 3px var(--plank-color-text);
+}
+
+.stateButton[data-state="focus"],
+.payButton[data-focus="true"],
+.plain[data-focus="true"] {
+  outline: 3px solid var(--plank-color-text);
+  outline-offset: 3px;
+}
+
+.stateButton[data-state="error"] {
+  border-color: var(--plank-color-danger);
+  background: var(--plank-color-bg);
+  color: var(--plank-color-danger);
+}
+
+.error {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--plank-space-1);
+  color: var(--plank-color-danger);
+  font-size: var(--plank-text-caption);
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+.moment {
+  display: grid;
+  justify-items: start;
+  gap: var(--plank-space-4);
+  inline-size: 100%;
+}
+
+.moment + .moment {
+  padding-block-start: var(--plank-space-4);
+  border-block-start: 1px solid var(--plank-color-border);
+}
+
+.states {
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--plank-space-6) var(--plank-space-4);
+}
+
+.state {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: var(--plank-space-2);
+}
+
+/* Part B: six small needs */
+.needs {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: stretch;
+}
+
+.need {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--plank-space-2);
+  padding: var(--plank-space-4);
+  border: 1px solid var(--plank-color-border);
+  border-radius: var(--plank-radius);
+}
+
+.slot {
+  padding: var(--plank-space-2) var(--plank-space-4);
+  border: 1px dashed var(--plank-color-border);
+  border-radius: var(--plank-radius);
+  color: var(--plank-color-text-muted);
+  font-size: var(--plank-text-caption);
+}
+
+/* On a phone only the latest one shows, so the scene stays close to the controls. */
+@container plank (width < 32rem) {
+  .need[data-latest="false"] {
+    display: none;
+  }
+}
+
+@container plank (width >= 32rem) {
+  .needs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Part C */
+.page {
+  align-content: start;
+  min-block-size: 20rem;
+  background: var(--plank-color-surface);
+}
+
+.plain {
+  border-color: var(--plank-color-border);
+  background: var(--plank-color-bg);
+  color: var(--plank-color-text);
+}
+
+.danger {
+  border-color: var(--plank-color-danger);
+  background: var(--plank-color-danger);
+  color: var(--plank-color-on-primary);
+}
+
+.marker {
+  padding: var(--plank-space-1) var(--plank-space-2);
+  background: var(--plank-color-text);
+  color: var(--plank-color-bg);
+  font-size: var(--plank-text-caption);
+}
+
+.modal {
+  display: grid;
+  gap: var(--plank-space-4);
+  justify-self: center;
+  inline-size: min(100%, 22rem);
+  padding: var(--plank-space-6);
+  border: 2px solid var(--plank-color-text);
+  border-radius: var(--plank-radius);
+  background: var(--plank-color-bg);
+}
+
+/* Part D */
+.api {
+  align-content: center;
+  min-block-size: 12rem;
+  gap: var(--plank-space-6);
+}
+
+.setting {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--plank-space-2);
+}
+
+.settingRadio,
+.settingBox {
+  inline-size: var(--plank-space-4);
+  block-size: var(--plank-space-4);
+  border: 2px solid var(--plank-color-border);
+}
+
+.settingRadio {
+  border-radius: var(--plank-radius-full);
+}
+
+.setting[data-on="true"] > :first-child {
+  border-color: var(--plank-color-primary);
+  background: var(--plank-color-primary);
+  box-shadow: inset 0 0 0 2px var(--plank-color-bg);
+}
+
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation: none;
+  }
+}
+
+:global(:root[data-reduced-motion="on"]) .spin {
+  animation: none;
+}
