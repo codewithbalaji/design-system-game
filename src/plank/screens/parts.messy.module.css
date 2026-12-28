@@ -1,0 +1,402 @@
+/*
+ * Messy Plank: what happens when every screen picks its own values.
+ * Hardcoded on purpose. The numbered variants are the accidental copies.
+ */
+
+/* Nine-odd text sizes and three fonts */
+.title1 {
+  font-size: 31px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.heading1 {
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.heading2 {
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-weight: 400;
+}
+
+.heading3 {
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: -0.5px;
+}
+
+.heading4 {
+  font-family: Verdana, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.body1 {
+  font-size: 17px;
+}
+
+.body2 {
+  font-size: 13px;
+}
+
+.body3 {
+  font-family: Georgia, serif;
+  font-size: 16px;
+}
+
+.body4 {
+  font-size: 15px;
+}
+
+.caption1 {
+  font-size: 13px;
+}
+
+.caption2 {
+  font-size: 16px;
+}
+
+.caption3 {
+  font-family: Georgia, serif;
+  font-size: 14px;
+}
+
+.caption4 {
+  font-size: 12px;
+}
+
+/* Raw colors that ignore the theme */
+.textTone1,
+.textTone3 {
+  color: #111827;
+}
+
+.textTone2 {
+  color: #374151;
+}
+
+.textTone4 {
+  color: #1e293b;
+}
+
+.mutedTone1 {
+  color: #6b7280;
+}
+
+.mutedTone2 {
+  color: #4b5563;
+}
+
+.mutedTone3 {
+  color: #7c7c7c;
+}
+
+.mutedTone4 {
+  color: #64748b;
+}
+
+.dangerTone1,
+.dangerTone3 {
+  color: #b91c1c;
+}
+
+.dangerTone2,
+.dangerTone4 {
+  color: #ef4444;
+}
+
+.brandTone1,
+.brandTone4 {
+  color: #1d4ed8;
+}
+
+.brandTone2 {
+  color: #0000ff;
+}
+
+.brandTone3 {
+  color: #7c3aed;
+  text-decoration: underline;
+}
+
+/* App header */
+.appBarPaint {
+  background: #1e3a8a;
+  color: #ffffff;
+}
+
+.appBarSpace {
+  gap: 3px 10px;
+  padding: 14px 11px 9px 21px;
+}
+
+.logo {
+  font-family: Georgia, serif;
+  font-size: 20px;
+}
+
+.logoMark {
+  background: #22d3ee;
+}
+
+.navGap {
+  gap: 9px;
+}
+
+.nav1 {
+  font-size: 15px;
+}
+
+.nav2 {
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+/* Uneven gaps */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 19px 10px 58px 21px;
+}
+
+.titleGroup {
+  margin-block-end: 5px;
+}
+
+.buttonRow {
+  gap: 5px;
+}
+
+/* Buttons */
+.button1 {
+  padding: 6px 13px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.button2 {
+  padding: 10px 19px;
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.button3 {
+  padding: 5px 22px;
+  border-radius: 0;
+  font-size: 16px;
+}
+
+.button4 {
+  padding: 9px 11px;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 2px 4px #00000059;
+}
+
+.primary1 {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.primary2 {
+  background: #1d4ed8;
+  color: #ffffff;
+}
+
+.primary3 {
+  background: #0000ff;
+  color: #ffffff;
+}
+
+.primary4 {
+  background: #0ea5e9;
+  color: #ffffff;
+}
+
+.secondary1 {
+  border-color: #9ca3af;
+  background: #ffffff;
+  color: #374151;
+}
+
+.secondary2 {
+  background: #d1d5db;
+  color: #111827;
+}
+
+.secondary3 {
+  border: 2px solid #2563eb;
+  background: #ffffff;
+  color: #2563eb;
+}
+
+.secondary4 {
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+/* Fields */
+.label1 {
+  margin-block-end: 2px;
+}
+
+.label2 {
+  margin-block-end: 11px;
+}
+
+.label3 {
+  margin-block: 13px 6px;
+}
+
+.label4 {
+  margin-inline-start: 7px;
+}
+
+.input1 {
+  border-color: #d1d5db;
+  background: #ffffff;
+  color: #111827;
+}
+
+.input2 {
+  border-color: #374151;
+  background: #f9fafb;
+  color: #374151;
+}
+
+.input3,
+.input4 {
+  border-color: #93c5fd;
+  background: #eff6ff;
+  color: #1e3a8a;
+}
+
+.inputSpace1 {
+  padding: 5px 9px;
+  border-radius: 3px;
+}
+
+.inputSpace2 {
+  padding: 13px;
+  border-radius: 14px;
+}
+
+.inputSpace3,
+.inputSpace4 {
+  padding: 8px 4px;
+  border-radius: 0;
+}
+
+/* Status */
+.dot {
+  flex: none;
+  inline-size: 9px;
+  block-size: 9px;
+  border-radius: 50%;
+}
+
+.onTrackDot {
+  background: #16a34a;
+}
+
+.lateDot {
+  background: #dc2626;
+}
+
+.notStartedDot {
+  background: #a3a3a3;
+}
+
+.doneDot {
+  background: #15803d;
+}
+
+.tag1 {
+  padding: 1px 9px;
+  border-radius: 99px;
+  background: #dcfce7;
+}
+
+.tag2 {
+  padding: 3px 5px;
+  background: #e5e7eb;
+}
+
+.tag3 {
+  padding: 2px 6px;
+  border: 1px solid #a3a3a3;
+}
+
+.tag4 {
+  text-decoration: underline;
+}
+
+/* Search */
+.searchShape {
+  padding-inline-start: 12px;
+  border-radius: 99px;
+}
+
+.searchPaint {
+  border-color: #c4b5fd;
+  background: #ffffff;
+  color: #8b8b8b;
+}
+
+.searchText {
+  font-size: 15px;
+}
+
+.searchButton {
+  padding: 7px 14px;
+  border-radius: 0 99px 99px 0;
+  font-size: 13px;
+}
+
+.searchButtonPaint {
+  background: #7c3aed;
+  color: #ffffff;
+}
+
+/* Messages */
+.banner {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 52px;
+  inset-inline-end: 7px;
+  padding: 5px 9px;
+  border-radius: 3px;
+  background: #fde68a;
+  color: #78350f;
+  box-shadow: 0 3px 8px #00000040;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: #0000002e;
+}
+
+.dialog {
+  position: absolute;
+  inset-block-end: 34px;
+  inset-inline: 0;
+  display: grid;
+  justify-items: center;
+  gap: 13px;
+  inline-size: 210px;
+  margin-inline: auto;
+  padding: 24px 18px 17px;
+  border: 1px solid #9ca3af;
+  border-radius: 5px;
+  background: #ffffff;
+  color: #111827;
+  font-size: 18px;
+  box-shadow: 0 12px 34px #00000073;
+}

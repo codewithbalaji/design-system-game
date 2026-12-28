@@ -1,0 +1,30 @@
+/* Used by the create, settings and checkout screens. */
+.form {
+  display: grid;
+  gap: var(--plank-space-8);
+  max-inline-size: 30rem;
+}
+
+.section {
+  display: grid;
+  gap: var(--plank-space-4);
+}
+
+.options {
+  display: grid;
+  gap: var(--plank-space-2);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: var(--plank-space-2);
+}
+
+.box {
+  flex: none;
+  inline-size: var(--plank-space-4);
+  block-size: var(--plank-space-4);
+  margin: 0;
+  accent-color: var(--plank-color-primary);
+}

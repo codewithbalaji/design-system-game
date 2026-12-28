@@ -1,0 +1,15 @@
+.switch {
+  inline-size: 41px;
+  padding: 3px;
+  border: 0;
+  border-radius: 4px;
+  background: #cbd5e1;
+}
+
+.thumb {
+  display: block;
+  inline-size: 15px;
+  block-size: 13px;
+  margin-inline: auto;
+  background: #94a3b8;
+}

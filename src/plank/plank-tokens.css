@@ -1,0 +1,60 @@
+/* Tokens of the simulated app. They exist only inside .plank and never touch the game shell. */
+.plank {
+  /* Follows its own theme, not the shell's or the device's. */
+  color-scheme: light;
+
+  /* Color: SPEC section 8, level 10. Checked in contrast.test.ts */
+  --plank-color-bg: light-dark(#ffffff, #111827);
+  --plank-color-surface: light-dark(#f3f4f6, #1f2937);
+  --plank-color-text: light-dark(#111827, #f3f4f6);
+  --plank-color-text-muted: light-dark(#4b5563, #9ca3af);
+  --plank-color-primary: light-dark(#2563eb, #93c5fd);
+  --plank-color-on-primary: light-dark(#ffffff, #111827);
+  --plank-color-danger: light-dark(#b91c1c, #fca5a5);
+  --plank-color-border: light-dark(#6b7280, #9ca3af);
+
+  /* Spacing: 4, 8, 16, 24, 32 */
+  --plank-space-1: 0.25rem;
+  --plank-space-2: 0.5rem;
+  --plank-space-4: 1rem;
+  --plank-space-6: 1.5rem;
+  --plank-space-8: 2rem;
+
+  /* Type: page title 30, card title 20, body 16, caption 14 */
+  --plank-font: system-ui, "Segoe UI", roboto, helvetica, arial, sans-serif;
+  --plank-text-title: 1.875rem;
+  --plank-text-heading: 1.25rem;
+  --plank-text-body: 1rem;
+  --plank-text-caption: 0.875rem;
+  --plank-line-tight: 1.2;
+  --plank-line-body: 1.5;
+
+  /* Shape */
+  --plank-radius: 0.5rem;
+  --plank-radius-full: 999px;
+
+  container: plank / inline-size;
+  inline-size: 100%;
+  background: var(--plank-color-bg);
+  color: var(--plank-color-text);
+  font-family: var(--plank-font);
+  font-size: var(--plank-text-body);
+  line-height: var(--plank-line-body);
+}
+
+.plank[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* Undo the shell's element styles. Heavier than its `h3`, lighter than any class. */
+body :where(.plank) :is(h1, h2, h3, h4) {
+  margin: 0;
+  font-family: inherit;
+  font-weight: 600;
+  line-height: var(--plank-line-tight);
+}
+
+body :where(.plank) :focus-visible {
+  outline: 2px solid var(--plank-color-primary);
+  outline-offset: 2px;
+}

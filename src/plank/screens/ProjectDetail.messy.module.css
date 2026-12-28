@@ -1,0 +1,32 @@
+.tasks {
+  padding-block-end: 31px;
+  list-style: none;
+}
+
+.paint1 {
+  border: 1px solid #d1d5db;
+  background: var(--plank-color-surface);
+}
+
+.paint2 {
+  border-radius: 13px;
+  background: var(--plank-color-surface);
+  box-shadow: 0 2px 7px #0000004d;
+}
+
+.paint3 {
+  border-block-end: 3px solid #93c5fd;
+}
+
+.space1 {
+  padding: 6px 15px 14px 8px;
+}
+
+.space2 {
+  margin: 13px 0 4px 9px;
+  padding: 17px 12px;
+}
+
+.space3 {
+  padding: 5px 3px 11px 19px;
+}

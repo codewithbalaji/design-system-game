@@ -1,0 +1,42 @@
+.figure {
+  position: relative;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.window {
+  overflow: clip;
+  border: 1px solid var(--plank-color-border);
+  border-radius: var(--plank-radius);
+}
+
+.titleBar {
+  display: flex;
+  gap: var(--plank-space-2);
+  padding: var(--plank-space-2) var(--plank-space-4);
+  border-block-end: 1px solid var(--plank-color-border);
+  background: var(--plank-color-surface);
+}
+
+.dot {
+  inline-size: var(--plank-space-2);
+  block-size: var(--plank-space-2);
+  border-radius: var(--plank-radius-full);
+  background: var(--plank-color-border);
+}
+
+/* Cuts long screens off at the bottom, like a real window. */
+.viewport {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  max-block-size: 42rem;
+}
+
+.description {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
