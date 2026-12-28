@@ -1,0 +1,46 @@
+/* One look per missing role. */
+
+/* Designer */
+.uneven.uneven {
+  gap: 0.2rem;
+  padding: 0.4rem 2.2rem 1.7rem 0.6rem;
+}
+
+.actions.actions {
+  align-items: end;
+  justify-content: start;
+  gap: 0.15rem;
+  margin-block-start: 1.6rem;
+  margin-inline-start: 1.4rem;
+}
+
+.remove.remove {
+  padding: 0.15rem 0.5rem;
+}
+
+.keep.keep {
+  padding: 0.7rem 1.4rem;
+}
+
+/* Brand */
+.offBrand.offBrand {
+  background: #a3e635;
+  color: #14210a;
+}
+
+.offBrandEdge.offBrandEdge {
+  border-block-start: 0.5rem solid #a3e635;
+}
+
+/* Frontend developer: a stretched, slightly soft picture */
+.picture.picture {
+  border-radius: 0;
+  outline: 0.4rem solid #d6d3d1;
+  background: #f5f5f4;
+  filter: blur(0.4px) saturate(0.7);
+}
+
+/* Leadership */
+.unfinished.unfinished {
+  border-style: dashed;
+}
