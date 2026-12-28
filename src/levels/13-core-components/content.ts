@@ -91,7 +91,7 @@ export const struggleText = {
   note: "These keys control a simulation. Your own keyboard and focus keep working.",
   region: "Simulation: broken checkout",
   description:
-    "Plank's checkout with three plans, a card number, a Cancel button and a Pay button. Nothing shows which one is active.",
+    "Plank's checkout with three plans, a card number, a Cancel button and a Pay button. Nothing shows which one has focus.",
   next: "Tab: move on",
   press: "Enter: press",
   start: "Press a key to begin.",
@@ -140,7 +140,7 @@ export type StateId = "focus" | "loading" | "disabled" | "bounce" | "gradient";
 
 export const statesText = {
   instructions:
-    "Sam couldn't see which button was active, and then paid twice. Switch on only what the button needs to fix that.",
+    "Sam couldn't see which button had focus, and then paid twice. Switch on only what the button needs to fix that.",
   legend: "What does the Pay button need?",
   options: [
     { value: "focus", label: "Focus outline" },
@@ -152,7 +152,7 @@ export const statesText = {
   missing: [
     {
       id: "focus",
-      text: "Sam presses Tab and still can't see that Pay is active. Without an outline, Sam is guessing.",
+      text: "Sam presses Tab and still can't see that Pay has focus. Without an outline, Sam is guessing.",
     },
     {
       id: "loading",
@@ -166,7 +166,7 @@ export const statesText = {
   extra: [
     {
       id: "bounce",
-      text: "The button now jumps while Sam aims for it. Movement doesn't say which button is active or that Plank is working.",
+      text: "The button now jumps while Sam aims for it. Movement doesn't say which button has focus or that Plank is working.",
     },
     {
       id: "gradient",
@@ -174,7 +174,7 @@ export const statesText = {
     },
   ] satisfies { id: StateId; text: string }[],
   correct:
-    "Sam sees that Pay is active, sees that Plank is working, and can't pay again by accident.",
+    "Sam sees that Pay has focus, sees that Plank is working, and can't pay again by accident.",
   sceneLabel: "Simulation: the Pay button with the parts you switched on",
   before: "Simulation: the Pay button before",
   after: "Simulation: the Pay button after",
@@ -184,8 +184,8 @@ export const statesText = {
     again: "Sam presses it again",
   },
   results: {
-    focusOn: "The outline shows it is active",
-    focusOff: "Nothing shows it is active",
+    focusOn: "The outline shows that Sam is here",
+    focusOff: "Nothing shows that Sam is here",
     loadingOn: "The button says it is working",
     loadingOff: "Nothing seems to happen",
     againOn: "The second press is ignored",
@@ -262,7 +262,7 @@ export const controlsText = {
   reason: {
     plan: "Here people compare 3 plans side by side and buy exactly one.",
     country:
-      "Here people look for one name among about 200, so they need to type a few letters.",
+      "Here people pick one name from a list of about 200, and typing should shorten that list.",
     topics: "Here people choose several topics first, then press Save.",
     dark: "Here one setting goes on or off, and the screen should change right away.",
     comment: "Here people write several lines in their own words.",
