@@ -58,7 +58,7 @@ export const content: LevelContent = {
 }`,
     },
   ],
-  meters: { consistency: 4, accessibility: 0, speed: 6 },
+  meters: { consistency: 5, accessibility: 0, speed: 5 },
   handbook: [
     "component",
     "component-library",
