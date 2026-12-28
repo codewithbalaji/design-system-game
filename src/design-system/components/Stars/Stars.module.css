@@ -1,0 +1,14 @@
+.root {
+  display: inline-flex;
+  gap: var(--ds-space-1);
+}
+
+.earned {
+  color: var(--ds-color-edge);
+  fill: var(--ds-color-accent);
+}
+
+.unearned {
+  color: var(--ds-color-border);
+  scale: 0.8;
+}

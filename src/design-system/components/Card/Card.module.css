@@ -1,0 +1,17 @@
+.root {
+  position: relative;
+  min-inline-size: 0;
+  border: var(--ds-border-width) solid var(--ds-color-border-subtle);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-color-surface);
+  color: var(--ds-color-text);
+  list-style: none;
+}
+
+.md {
+  padding: var(--ds-space-4);
+}
+
+.lg {
+  padding: clamp(var(--ds-space-4), 4vw, var(--ds-space-8));
+}

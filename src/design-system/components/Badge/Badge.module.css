@@ -1,0 +1,30 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+  padding: var(--ds-space-1) var(--ds-space-2);
+  border: var(--ds-border-width) solid currentcolor;
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-color-surface);
+  font-size: var(--ds-text-sm);
+  font-weight: var(--ds-weight-strong);
+  line-height: var(--ds-line-tight);
+}
+
+.neutral {
+  color: var(--ds-color-text-muted);
+}
+
+.success {
+  color: var(--ds-color-success);
+}
+
+.warning {
+  color: var(--ds-color-warning);
+}
+
+.accent {
+  border-color: var(--ds-color-edge);
+  background: var(--ds-color-accent);
+  color: var(--ds-color-on-accent);
+}
