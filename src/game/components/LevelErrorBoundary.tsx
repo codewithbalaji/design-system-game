@@ -26,6 +26,15 @@ export class LevelErrorBoundary extends Component<
     this.heading.current?.focus();
   }
 
+  // "Restart level" is gone too, so focus moves to the title of the level.
+  override componentDidUpdate(
+    _: LevelErrorBoundaryProps,
+    previous: { failed: boolean },
+  ) {
+    if (previous.failed && !this.state.failed)
+      document.querySelector<HTMLElement>("h1")?.focus();
+  }
+
   private readonly restart = () => {
     this.props.onRestart();
     this.setState({ failed: false });

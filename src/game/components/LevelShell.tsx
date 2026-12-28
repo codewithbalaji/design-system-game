@@ -51,14 +51,12 @@ function Level({ entry }: { entry: LevelEntry }) {
   const [left, setLeft] = useState<Attempt | null>(null);
   const saved = save.current?.levelId === id ? save.current : null;
   const attempt = saved ?? left;
-  const needsStart = attempt === null;
-  useEffect(() => {
-    if (needsStart) startLevel(id);
-  }, [needsStart, id, startLevel]);
 
   const [struggleDone, setStruggleDone] = useState(false);
   const [hintsShown, setHintsShown] = useState(0);
-  const phase = attempt?.phase;
+  // Without an attempt, Brief only shows. Starting is what replaces an attempt
+  // on another level, so looking at a level loses nothing.
+  const phase = attempt?.phase ?? "brief";
   const stage = phase === "struggle" && struggleDone ? "outro" : phase;
 
   const previousHealth = plankHealth(
@@ -79,10 +77,9 @@ function Level({ entry }: { entry: LevelEntry }) {
   const lastStage = useRef(stage);
   useEffect(() => {
     const last = lastStage.current;
+    // On the first view, the page decides where focus goes.
     if (stage === last) return;
     lastStage.current = stage;
-    // On the first view, the page decides where focus goes.
-    if (last === undefined) return;
     headingRef.current?.focus({ preventScroll: true });
     top.current?.scrollIntoView();
     if (stage === "result") announce(resultMessage);
@@ -133,7 +130,10 @@ function Level({ entry }: { entry: LevelEntry }) {
             heading={heading(
               shellText.brief.heading(characters[content.brief.from].name),
             )}
-            onStart={() => goToPhase("struggle")}
+            onStart={() => {
+              if (!attempt) startLevel(id);
+              goToPhase("struggle");
+            }}
             onSkipToFix={
               completed.includes(id) ? () => replay("fix") : undefined
             }
@@ -262,7 +262,7 @@ function Level({ entry }: { entry: LevelEntry }) {
           {shellText.levelTitle(id, content.title)}
         </h1>
       </div>
-      <PhaseProgress phase={phase ?? "brief"} />
+      <PhaseProgress phase={phase} />
       <div key={stage} className={styles.stage}>
         {renderStage()}
       </div>

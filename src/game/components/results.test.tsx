@@ -20,14 +20,14 @@ it("HealthPanel shows simulated scores, and changes only when asked", async () =
   expect(screen.queryByText(/^Up/)).not.toBeInTheDocument();
 
   rerender(<HealthPanel health={health} previous={previous} />);
-  expect(screen.getByText("Up 32 from 20")).toBeVisible();
+  expect(screen.getByText("This level adds 32")).toBeVisible();
   expect(screen.getByText("No change")).toBeVisible();
   await expectNoAxeViolations(container);
 });
 
 it("describes only the meters that moved", () => {
   expect(describeHealthChanges(previous, health)).toBe(
-    "Consistency went from 20 to 52. Speed of change went from 20 to 40.",
+    "This level adds 32 to Consistency. This level adds 20 to Speed of change.",
   );
 });
 

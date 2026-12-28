@@ -118,7 +118,7 @@ describe("LevelShell", () => {
     expect(
       screen.getByRole("heading", { level: 1, name: "Level 1: First" }),
     ).toBeVisible();
-    expect(save.current).toMatchObject({ levelId: 1, phase: "brief" });
+    expect(save.current).toBeNull();
     expect(document.body).toHaveFocus();
     expect(
       screen.queryByRole("button", { name: "Skip to the fix" }),
@@ -149,7 +149,7 @@ describe("LevelShell", () => {
 
     expect(heading("What changed")).toHaveFocus();
     expect(screen.getByTestId("live-region")).toHaveTextContent(
-      "2 of 3 stars. You made 1 mistake. Finish with no mistakes and no hints to earn 3. Consistency went from 20 to 60. Speed of change went from 20 to 60.",
+      "2 of 3 stars. You made 1 mistake. Finish with no mistakes and no hints to earn 3. This level adds 40 to Consistency. This level adds 40 to Speed of change.",
     );
     expect(await screen.findByText("Before")).toBeVisible();
     expect(levels[1]?.load).toHaveBeenCalled();
@@ -196,9 +196,11 @@ describe("LevelShell", () => {
     expect(save.current).toMatchObject({ mistakes: 2, hintUsed: true });
   });
 
-  it("starts over when the saved attempt is for another level", () => {
-    renderLevel({ current: { ...inFix, levelId: 2 } });
-    expect(save.current).toMatchObject({ levelId: 1, phase: "brief" });
+  it("keeps an attempt on another level until this one starts", async () => {
+    const { user } = renderLevel({ current: { ...inFix, levelId: 2 } });
+    expect(save.current).toMatchObject({ levelId: 2, phase: "fix" });
+    await user.click(await button("Take a look"));
+    expect(save.current).toMatchObject({ levelId: 1, phase: "struggle" });
   });
 
   it("offers a completed level from Fix, and Result can replay both ways", async () => {
@@ -302,5 +304,8 @@ describe("LevelShell", () => {
     await user.click(await button("Restart level"));
     expect(await button("Take a look")).toBeVisible();
     expect(save.current).toMatchObject({ phase: "brief" });
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Level 1: First" }),
+    ).toHaveFocus();
   });
 });

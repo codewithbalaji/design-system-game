@@ -84,9 +84,9 @@ export const shellText = {
       accessibility: "Accessibility",
       speed: "Speed of change",
     } satisfies Record<MeterName, string>,
-    up: (from: number, points: number) => `Up ${points} from ${from}`,
+    up: (points: number) => `This level adds ${points}`,
     same: "No change",
-    announce: (meter: string, from: number, to: number) =>
-      `${meter} went from ${from} to ${to}.`,
+    announce: (meter: string, points: number) =>
+      `This level adds ${points} to ${meter}.`,
   },
 };

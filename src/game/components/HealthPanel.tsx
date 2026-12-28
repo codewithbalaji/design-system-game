@@ -42,7 +42,7 @@ function Change({ from, to }: { from: number; to: number }) {
   return (
     <p className={styles.change}>
       <Icon icon={TrendingUp} size={16} />
-      {shellText.health.up(from, to - from)}
+      {shellText.health.up(to - from)}
     </p>
   );
 }

@@ -11,6 +11,6 @@ export const METERS: readonly MeterName[] = [
 export function describeHealthChanges(before: Meters, after: Meters): string {
   const { meters, announce } = shellText.health;
   return METERS.filter((meter) => before[meter] !== after[meter])
-    .map((meter) => announce(meters[meter], before[meter], after[meter]))
+    .map((meter) => announce(meters[meter], after[meter] - before[meter]))
     .join(" ");
 }

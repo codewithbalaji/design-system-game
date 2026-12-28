@@ -30,6 +30,7 @@ test("a level runs through all five phases, and each phase is accessible", async
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "Test level one",
   );
+  await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
   await expectHealthyPage(page);
 
   await button(page, "Take a look").click();
@@ -182,4 +183,29 @@ test("a corrupt save is backed up and the player is told", async ({ page }) => {
     ),
   ).toBe("{broken");
   await expectHealthyPage(page);
+});
+
+test("looking at another level keeps the attempt in progress", async ({
+  page,
+}) => {
+  await goToFix(page);
+  await answerFix(page, "Change the shared value");
+  await page.getByRole("link", { name: /Test level two/ }).click();
+  await button(page, "Take a look").click();
+  await expect(button(page, "Turn on")).toBeVisible();
+  await page.goto("/level/1");
+  await expect(button(page, "Skip to the fix")).toBeVisible();
+  await page.goto("/level/2");
+  await expect(button(page, "Turn on")).toBeVisible();
+});
+
+test("two open tabs keep each other's progress", async ({ page, context }) => {
+  await page.goto("/settings");
+  const other = await context.newPage();
+  await goToFix(other);
+  await answerFix(other, "Change the shared value");
+  await expect(stars(other, 3)).toBeAttached();
+  await page.getByRole("radio", { name: "Dark" }).click();
+  await expect(other.locator("html")).toHaveAttribute("data-theme", "dark");
+  expect((await readSave(page)).levels[1].stars).toBe(3);
 });
