@@ -1,6 +1,7 @@
 import { RadioGroup as Radix } from "radix-ui";
 import { useId } from "react";
 import { VisuallyHidden } from "../VisuallyHidden/VisuallyHidden";
+import choice from "../choice.module.css";
 import { cx } from "../cx";
 import styles from "./RadioGroup.module.css";
 
@@ -64,7 +65,7 @@ export function RadioGroup({
           const labelId = `${id}-${index}-label`;
           const descriptionId = `${id}-${index}-description`;
           return (
-            <label key={option.value} className={styles.option}>
+            <label key={option.value} className={choice.option}>
               <Radix.Item
                 value={option.value}
                 aria-labelledby={labelId}
@@ -75,12 +76,12 @@ export function RadioGroup({
               >
                 <Radix.Indicator className={styles.dot} />
               </Radix.Item>
-              <span className={styles.text}>
-                <span id={labelId} className={styles.label}>
+              <span className={choice.text}>
+                <span id={labelId} className={choice.label}>
                   {option.label}
                 </span>
                 {option.description && (
-                  <span id={descriptionId} className={styles.description}>
+                  <span id={descriptionId} className={choice.description}>
                     {option.description}
                   </span>
                 )}

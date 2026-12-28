@@ -1,0 +1,23 @@
+.wrapper {
+  position: relative;
+  display: block;
+}
+
+.wrapper > .select {
+  appearance: none;
+  padding-inline-end: var(--ds-space-12);
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.wrapper > .select:disabled {
+  cursor: not-allowed;
+}
+
+.arrow {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: var(--ds-space-3);
+  margin-block: auto;
+  pointer-events: none;
+}

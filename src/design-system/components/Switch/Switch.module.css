@@ -1,0 +1,71 @@
+.root {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-4);
+  min-block-size: var(--ds-touch-target);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.text {
+  display: grid;
+  gap: var(--ds-space-1);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.label {
+  font-weight: var(--ds-weight-strong);
+}
+
+.description {
+  color: var(--ds-color-text-muted);
+  font-size: var(--ds-text-sm);
+}
+
+.track {
+  --thumb: 1.5rem;
+
+  flex: none;
+  box-sizing: content-box;
+  inline-size: 3rem;
+  block-size: var(--thumb);
+  padding: 2px;
+  border: var(--ds-border-width) solid var(--ds-color-edge);
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-color-surface-sunken);
+  cursor: inherit;
+}
+
+.thumb {
+  display: grid;
+  place-items: center;
+  inline-size: var(--thumb);
+  block-size: var(--thumb);
+  border: var(--ds-border-width) solid var(--ds-color-edge);
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-color-surface);
+  color: var(--ds-color-on-accent);
+  transition:
+    translate var(--ds-duration-fast) var(--ds-ease),
+    background-color var(--ds-duration-fast) var(--ds-ease);
+}
+
+.thumb[data-state="checked"] {
+  translate: 1.5rem;
+  background: var(--ds-color-accent);
+}
+
+.root:has(:disabled) {
+  color: var(--ds-color-text-muted);
+  cursor: not-allowed;
+}
+
+.track:disabled,
+.track:disabled .thumb {
+  border-color: var(--ds-color-border);
+  border-style: dashed;
+  background: transparent;
+  color: inherit;
+}
