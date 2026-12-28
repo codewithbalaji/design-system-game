@@ -1,0 +1,112 @@
+.page {
+  display: grid;
+  gap: var(--ds-space-6);
+}
+
+.page > * {
+  min-width: 0;
+}
+
+.lead {
+  max-width: var(--ds-measure);
+}
+
+.search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--ds-space-2) var(--ds-space-4);
+}
+
+.field {
+  flex: 0 1 28rem;
+  min-width: 0;
+}
+
+/* The page has its own labelled Clear button. */
+.field input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.count {
+  flex: 1 1 100%;
+  color: var(--ds-color-text-muted);
+}
+
+.browse,
+.groups,
+.group {
+  display: grid;
+  gap: var(--ds-space-4);
+}
+
+.browse,
+.groups {
+  gap: var(--ds-space-12);
+}
+
+.browse {
+  align-items: start;
+}
+
+.browse > *,
+.groups > * {
+  min-width: 0;
+}
+
+.group {
+  scroll-margin-block-start: var(--ds-space-4);
+}
+
+.entries {
+  display: grid;
+  gap: var(--ds-space-4);
+}
+
+.entries > * {
+  min-width: 0;
+}
+
+.topics ul,
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--ds-space-4);
+  list-style: none;
+}
+
+.topics a,
+.suggestions a {
+  display: inline-flex;
+  align-items: center;
+  min-width: var(--ds-touch-target);
+  min-height: var(--ds-touch-target);
+  color: inherit;
+  text-underline-offset: 0.25em;
+}
+
+.topics a:hover,
+.suggestions a:hover {
+  text-decoration-thickness: 3px;
+}
+
+@media (width >= 900px) {
+  .browse {
+    grid-template-columns: 13rem minmax(0, 1fr);
+    gap: var(--ds-space-8);
+  }
+
+  .topics {
+    position: sticky;
+    inset-block-start: var(--ds-space-4);
+    max-height: calc(100dvh - 2 * var(--ds-space-4));
+    overflow-y: auto;
+
+    /* Room for the focus outline inside the scroll box. */
+    padding: 6px;
+  }
+
+  .topics ul {
+    flex-direction: column;
+  }
+}
