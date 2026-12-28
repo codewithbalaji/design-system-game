@@ -45,7 +45,14 @@ export function Handbook() {
     const details = target?.querySelector("details");
     if (details) details.open = true;
     target?.scrollIntoView();
-    document.getElementById(headingId(anchor))?.focus({ preventScroll: true });
+    const focusHeading = () =>
+      document
+        .getElementById(headingId(anchor))
+        ?.focus({ preventScroll: true });
+    focusHeading();
+    // With Back, the browser jumps to the entry after this and drops the focus.
+    window.addEventListener("hashchange", focusHeading);
+    return () => window.removeEventListener("hashchange", focusHeading);
     // The key changes when the same link is used again.
   }, [anchor, key]);
 
