@@ -26,7 +26,7 @@ export function sitemapXml(siteUrl: string | null): string {
 /** Points the link preview image in index.html at the public address. */
 export function withImageUrl(html: string, siteUrl: string | null): string {
   return html.replace(
-    /(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*(")/g,
+    /(<meta\s+(?:property="og:image"|name="twitter:image")\s+content=")[^"]*(")/g,
     `$1${siteUrl ?? ""}/og.png$2`,
   );
 }

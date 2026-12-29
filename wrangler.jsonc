@@ -9,4 +9,6 @@
     // Addresses such as /level/3 get index.html, and the game picks the page.
     "not_found_handling": "single-page-application",
   },
+  // Cloudflare's pull request builds run `wrangler preview`, which fails without this.
+  "previews": {},
 }

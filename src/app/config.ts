@@ -8,7 +8,7 @@ export const GAME_PITCH =
  * the end. Null until the owner picks one. Link previews and the sitemap need
  * it. This is the only place to set it: see docs/deployment.md.
  */
-export const SITE_URL: string | null = null;
+export const SITE_URL: string | null = "https://design-system-game.bkads.in";
 
 /** Public design systems to explore after the game. */
 export const REAL_SYSTEMS = [
