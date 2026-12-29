@@ -2,6 +2,9 @@
   "name": "design-system-game",
   "version": "0.0.0",
   "private": true,
+  "license": "MIT",
+  "homepage": "https://design-system-game.bkads.in/",
+  "repository": "github:codewithbalaji/design-system-game",
   "description": "A browser game that teaches design systems to complete beginners.",
   "type": "module",
   "sideEffects": [
