@@ -1,0 +1,71 @@
+.choices,
+.group {
+  display: grid;
+  gap: var(--ds-space-3);
+}
+
+.actions,
+.tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-3);
+}
+
+/* The label starts at the same place, with or without the check mark. */
+.toggle > span {
+  inline-size: 100%;
+  justify-content: start;
+  text-align: start;
+}
+
+.toggle[aria-pressed="true"] {
+  background: var(--ds-color-surface-sunken);
+}
+
+/* An empty box until the edit is made. */
+.mark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  border: var(--ds-border-width) solid currentcolor;
+  border-radius: var(--ds-radius-sm);
+}
+
+.step {
+  font-weight: var(--ds-weight-strong);
+}
+
+.placed {
+  color: var(--ds-color-text-muted);
+  font-weight: var(--ds-weight-regular);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--ds-font-heading);
+  font-size: var(--ds-text-md);
+}
+
+/* Held down, with a thicker outline, so it doesn't rely on color. */
+.piece[aria-pressed="true"] {
+  translate: 0 var(--ds-edge);
+  outline: var(--ds-border-width) solid var(--ds-color-edge);
+  background: var(--ds-color-surface-sunken);
+  box-shadow: none;
+}
+
+.piece[aria-pressed="true"]:focus-visible {
+  outline: 3px solid var(--ds-color-focus);
+}
+
+.slot > span {
+  inline-size: 100%;
+  justify-content: start;
+  text-align: start;
+}
+
+.slot[data-filled="false"] {
+  border-style: dashed;
+}

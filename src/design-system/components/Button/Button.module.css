@@ -1,0 +1,147 @@
+.root {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--ds-touch-target);
+  border: var(--ds-border-width) solid var(--ds-color-edge);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-color-surface);
+  color: var(--ds-color-text);
+  box-shadow: 0 var(--ds-edge) 0 var(--ds-color-edge);
+  font-family: var(--ds-font-body);
+  font-weight: var(--ds-weight-strong);
+  line-height: var(--ds-line-tight);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    translate var(--ds-duration-fast) var(--ds-ease),
+    box-shadow var(--ds-duration-fast) var(--ds-ease),
+    background-color var(--ds-duration-fast) var(--ds-ease);
+}
+
+/*
+ * Hit area. It covers the bottom edge, and stays under the pointer while the
+ * button moves down, so a press near the top is not lost.
+ */
+.root::after {
+  --reach: calc(-1 * (var(--ds-edge) + var(--ds-border-width)));
+
+  content: "";
+  position: absolute;
+  inset: var(--reach) calc(-1 * var(--ds-border-width));
+}
+
+.root:focus-visible {
+  outline-offset: calc(var(--ds-edge) + 2px);
+}
+
+.md {
+  min-block-size: var(--ds-touch-target);
+  padding: var(--ds-space-2) var(--ds-space-4);
+  font-size: var(--ds-text-md);
+}
+
+.sm {
+  min-block-size: 2.25rem;
+  padding: var(--ds-space-1) var(--ds-space-3);
+  border-radius: var(--ds-radius-sm);
+  font-size: var(--ds-text-sm);
+}
+
+/* The missing 0.5rem of the touch target, split over top and bottom. */
+.sm::after {
+  inset-block: calc(var(--reach) - 0.25rem);
+}
+
+.content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-2);
+}
+
+.primary {
+  background: var(--ds-color-accent);
+  color: var(--ds-color-on-accent);
+}
+
+.danger {
+  background: var(--ds-color-danger);
+  color: var(--ds-color-on-danger);
+}
+
+.ghost {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+@media (hover: hover) {
+  .root:hover {
+    translate: 0 -1px;
+    box-shadow: 0 calc(var(--ds-edge) + 1px) 0 var(--ds-color-edge);
+  }
+
+  /* The hit area grows with the lift, so the pointer never falls off the edge. */
+  .root:hover::after {
+    --reach: calc(-1 * (var(--ds-edge) + var(--ds-border-width) + 1px));
+  }
+
+  .secondary:hover,
+  .ghost:hover {
+    background: var(--ds-color-surface-sunken);
+  }
+
+  .ghost:hover {
+    translate: none;
+    box-shadow: none;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+.root:active {
+  translate: 0 var(--ds-edge);
+  box-shadow: 0 0 0 var(--ds-color-edge);
+}
+
+.ghost:active {
+  translate: 0 1px;
+  background: var(--ds-color-surface-sunken);
+}
+
+/* Flat and dashed: no longer a piece that can be pressed. */
+.root:disabled {
+  translate: none;
+  border: var(--ds-border-width) dashed var(--ds-color-border);
+  background: transparent;
+  box-shadow: none;
+  color: var(--ds-color-text-muted);
+  text-decoration: none;
+  cursor: not-allowed;
+}
+
+.ghost:disabled {
+  border-color: transparent;
+}
+
+/* Held down while it works. */
+.loading,
+.loading:hover,
+.loading:active {
+  translate: 0 var(--ds-edge);
+  box-shadow: 0 0 0 var(--ds-color-edge);
+  cursor: progress;
+}
+
+/* Opacity keeps the width and the accessible name. */
+.loading .content {
+  opacity: 0;
+}
+
+.root .spinner {
+  position: absolute;
+}

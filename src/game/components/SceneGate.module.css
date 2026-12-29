@@ -1,0 +1,15 @@
+.root {
+  max-inline-size: var(--ds-measure);
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  min-block-size: 12rem;
+  color: var(--ds-color-text-muted);
+}
+
+.retry {
+  margin-block: var(--ds-space-3) var(--ds-edge);
+}

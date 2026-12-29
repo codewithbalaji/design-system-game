@@ -1,0 +1,43 @@
+/* Deliberately bad: color is the only sign. `.simulated` shows how red and green can look alike. */
+.full {
+  --failed: light-dark(#b91c1c, #f87171);
+  --bright: light-dark(#ef1010, #ff5252);
+  --done: light-dark(#15803d, #4ade80);
+}
+
+.simulated {
+  --failed: light-dark(#6f6420, #b5a56a);
+  --bright: light-dark(#7d6f1c, #bcab66);
+  --done: light-dark(#736a35, #bfb277);
+}
+
+.dot {
+  inline-size: 0.625rem;
+  block-size: 0.625rem;
+  border-radius: 50%;
+}
+
+.failedDot {
+  background: var(--failed);
+}
+
+.doneDot {
+  background: var(--done);
+}
+
+.brighter {
+  background: var(--bright);
+}
+
+.bigger {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+.failedText {
+  color: var(--failed);
+}
+
+.doneText {
+  color: var(--done);
+}

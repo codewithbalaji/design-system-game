@@ -1,0 +1,128 @@
+/* Small pictures of controls, drawn with Plank tokens. */
+.list {
+  display: grid;
+  gap: var(--plank-space-2);
+  inline-size: 100%;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: var(--plank-space-2);
+}
+
+.radio,
+.box,
+.switch {
+  flex: none;
+  display: grid;
+  place-content: center;
+  inline-size: var(--plank-space-4);
+  block-size: var(--plank-space-4);
+  border: 2px solid var(--plank-color-border);
+}
+
+.radio {
+  border-radius: var(--plank-radius-full);
+}
+
+.radio[data-on="true"] {
+  border: 5px solid var(--plank-color-primary);
+}
+
+.box {
+  border-radius: var(--plank-space-1);
+}
+
+.box[data-on="true"] {
+  border-color: var(--plank-color-primary);
+  background: var(--plank-color-primary);
+  color: var(--plank-color-on-primary);
+}
+
+.switch {
+  justify-content: start;
+  inline-size: var(--plank-space-8);
+  block-size: 1.125rem;
+  border-radius: var(--plank-radius-full);
+}
+
+.switch::before {
+  content: "";
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  margin-inline: 1px;
+  border-radius: var(--plank-radius-full);
+  background: var(--plank-color-border);
+}
+
+.switch[data-on="true"] {
+  justify-content: end;
+  border-color: var(--plank-color-primary);
+  background: var(--plank-color-primary);
+}
+
+.switch[data-on="true"]::before {
+  background: var(--plank-color-on-primary);
+}
+
+.field,
+.menu,
+.textarea {
+  inline-size: 100%;
+  padding: var(--plank-space-2);
+  border: 1px solid var(--plank-color-border);
+  border-radius: var(--plank-radius);
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: var(--plank-space-2);
+}
+
+.end {
+  margin-inline-start: auto;
+}
+
+.menu {
+  display: grid;
+  gap: var(--plank-space-1);
+  background: var(--plank-color-surface);
+}
+
+.textarea {
+  min-block-size: 5rem;
+}
+
+.more {
+  color: var(--plank-color-text-muted);
+  font-size: var(--plank-text-caption);
+}
+
+.save {
+  justify-self: start;
+  padding: var(--plank-space-1) var(--plank-space-4);
+  border-radius: var(--plank-radius);
+  background: var(--plank-color-primary);
+  color: var(--plank-color-on-primary);
+  font-weight: 600;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--plank-space-4);
+  inline-size: 100%;
+  border-block-end: 1px solid var(--plank-color-border);
+}
+
+.tab {
+  padding-block: var(--plank-space-1);
+  border-block-end: 3px solid transparent;
+}
+
+.tab[data-on="true"] {
+  border-color: var(--plank-color-primary);
+  font-weight: 600;
+}

@@ -1,0 +1,18 @@
+.root {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-4);
+}
+
+.root > button {
+  justify-self: start;
+}
+
+.title {
+  font-size: var(--ds-text-md);
+}
+
+.note {
+  color: var(--ds-color-text-muted);
+  font-size: var(--ds-text-sm);
+}

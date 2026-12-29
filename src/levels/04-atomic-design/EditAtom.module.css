@@ -1,0 +1,11 @@
+.atom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--plank-space-4);
+  margin-block-end: var(--plank-space-4);
+  padding: var(--plank-space-4);
+  border: 2px solid var(--plank-color-text);
+  border-radius: var(--plank-radius);
+  font-weight: 600;
+}

@@ -1,0 +1,32 @@
+/*
+ * Shell colors as light-dark(light, dark).
+ * The active side follows color-scheme: the system by default, or data-theme when the player chooses.
+ * contrast.test.ts reads this file, so keep one token per line.
+ */
+:root {
+  color-scheme: light dark;
+
+  --ds-color-bg: light-dark(#dff1f7, #06222e);
+  --ds-color-surface: light-dark(#ffffff, #0d3342);
+  --ds-color-surface-sunken: light-dark(#cde6ef, #031820);
+  --ds-color-text: light-dark(#06222e, #dff1f7);
+  --ds-color-text-muted: light-dark(#355663, #a5c9d6);
+  --ds-color-border: light-dark(#4a7182, #6fa3b5);
+  --ds-color-border-subtle: light-dark(#b3d3de, #1f4a5b);
+  --ds-color-accent: light-dark(#ff2e7e, #ff2e7e);
+  --ds-color-on-accent: light-dark(#06222e, #06222e);
+  --ds-color-success: light-dark(#0b6b3a, #6fe0a0);
+  --ds-color-warning: light-dark(#8a4b00, #ffc36b);
+  --ds-color-danger: light-dark(#b3122e, #ff9aa9);
+  --ds-color-on-danger: light-dark(#ffffff, #06222e);
+  --ds-color-focus: light-dark(#06222e, #dff1f7);
+  --ds-color-edge: light-dark(#06222e, #6fa3b5);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}

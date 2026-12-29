@@ -1,0 +1,46 @@
+.canvas {
+  display: grid;
+  align-content: center;
+  min-block-size: 12rem;
+}
+
+.search,
+.header,
+.layout,
+.page {
+  display: grid;
+  gap: var(--plank-space-2);
+  min-inline-size: 0;
+}
+
+/* The label sits above the input and the button. */
+.search {
+  grid-template-columns: minmax(0, 1fr) auto;
+  max-inline-size: 26rem;
+}
+
+.search > :first-child {
+  grid-column: 1 / -1;
+}
+
+@container plank (width >= 30rem) {
+  .header {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: end;
+  }
+}
+
+.slot {
+  display: grid;
+  align-items: center;
+  min-inline-size: 3rem;
+}
+
+.empty {
+  place-items: center;
+  min-block-size: 2.5rem;
+  border: 2px dashed var(--plank-color-border);
+  border-radius: var(--plank-radius);
+  color: var(--plank-color-text-muted);
+  font-weight: 600;
+}

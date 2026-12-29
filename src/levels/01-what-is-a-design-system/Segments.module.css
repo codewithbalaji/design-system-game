@@ -1,0 +1,87 @@
+.root {
+  display: grid;
+  grid-template-columns: 4.25rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--ds-space-2);
+}
+
+.name {
+  font-size: var(--ds-text-sm);
+  font-weight: var(--ds-weight-strong);
+}
+
+.options {
+  --inner-radius: calc(var(--ds-radius-md) - var(--ds-border-width));
+
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  border: var(--ds-border-width) solid var(--ds-color-edge);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-color-surface);
+}
+
+.option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-1);
+  min-block-size: var(--ds-touch-target);
+  padding-inline: var(--ds-space-1);
+  font-size: var(--ds-text-sm);
+  cursor: pointer;
+}
+
+.option:first-child {
+  border-start-start-radius: var(--inner-radius);
+  border-end-start-radius: var(--inner-radius);
+}
+
+.option:last-child {
+  border-start-end-radius: var(--inner-radius);
+  border-end-end-radius: var(--inner-radius);
+}
+
+.option + .option {
+  border-inline-start: 1px solid var(--ds-color-border-subtle);
+}
+
+/* The whole segment is the target. The input stays there for the keyboard. */
+.input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.option:has(:checked) {
+  background: var(--ds-color-accent);
+  color: var(--ds-color-on-accent);
+  font-weight: var(--ds-weight-strong);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.option:has(:focus-visible) {
+  z-index: 1;
+  outline: 3px solid var(--ds-color-focus);
+  outline-offset: 3px;
+}
+
+.swatch {
+  flex: none;
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+  border: 1px solid var(--ds-color-surface);
+  border-radius: var(--ds-radius-full);
+}
+
+@media (hover: hover) {
+  .option:hover:not(:has(:checked)) {
+    background: var(--ds-color-surface-sunken);
+  }
+}

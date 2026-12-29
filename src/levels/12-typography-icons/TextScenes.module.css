@@ -1,0 +1,95 @@
+.wide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-2);
+}
+
+.summary {
+  font-weight: var(--ds-weight-strong);
+}
+
+.note {
+  color: var(--ds-color-text-muted);
+  font-size: var(--ds-text-sm);
+}
+
+.room {
+  overflow: clip;
+}
+
+.page {
+  transform-origin: 0 0;
+}
+
+.comparison {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-4);
+}
+
+.window {
+  padding: var(--plank-space-4);
+  border: 1px solid var(--plank-color-border);
+  border-radius: var(--plank-radius);
+}
+
+/* Always at least two lines, or its line height would not show. */
+.heading {
+  max-inline-size: 24em;
+  margin-block-end: var(--plank-space-4);
+  font-size: var(--plank-text-heading);
+  font-weight: 600;
+}
+
+.count {
+  margin-block-end: var(--plank-space-4);
+  font-weight: 600;
+}
+
+.samples {
+  display: grid;
+  gap: var(--plank-space-2);
+  list-style: none;
+}
+
+.sample {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--plank-space-2);
+  line-height: var(--plank-line-tight);
+}
+
+.size {
+  color: var(--plank-color-text-muted);
+  font-size: var(--plank-text-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+.strong {
+  font-weight: 600;
+}
+
+/* Concept visual */
+.roles {
+  display: grid;
+  gap: var(--plank-space-2);
+  margin-block-end: var(--plank-space-6);
+  list-style: none;
+}
+
+.role {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--plank-space-2);
+  line-height: var(--plank-line-tight);
+}
+
+.icon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--plank-space-2) var(--plank-space-4);
+}

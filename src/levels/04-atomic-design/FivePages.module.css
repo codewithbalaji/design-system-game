@@ -1,0 +1,50 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--plank-space-2);
+}
+
+.page {
+  display: grid;
+  align-content: start;
+  gap: var(--plank-space-2);
+  min-inline-size: 0;
+  padding: var(--plank-space-2);
+  border: 1px solid var(--plank-color-border);
+  border-radius: var(--plank-radius);
+}
+
+.current {
+  outline: 2px solid var(--plank-color-text);
+}
+
+.name {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--plank-space-1);
+  font-weight: 600;
+}
+
+.flag {
+  padding-inline: var(--plank-space-1);
+  border-radius: var(--plank-space-1);
+  background: var(--plank-color-text);
+  color: var(--plank-color-bg);
+}
+
+.line {
+  block-size: var(--plank-space-1);
+  border-radius: var(--plank-radius-full);
+  background: var(--plank-color-surface);
+}
+
+.short {
+  inline-size: 60%;
+}
+
+@container plank (width >= 30rem) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

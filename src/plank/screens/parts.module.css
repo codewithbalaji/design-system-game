@@ -1,0 +1,284 @@
+/* Fixed Plank: every value comes from a token. */
+.screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+  overflow: clip;
+  background: var(--plank-color-bg);
+}
+
+.icon {
+  flex: none;
+}
+
+/* Type */
+.title {
+  font-size: var(--plank-text-title);
+  font-weight: 600;
+  line-height: var(--plank-line-tight);
+}
+
+.heading {
+  font-size: var(--plank-text-heading);
+  font-weight: 600;
+  line-height: var(--plank-line-tight);
+}
+
+.body {
+  font-size: var(--plank-text-body);
+  line-height: var(--plank-line-body);
+}
+
+.caption {
+  font-size: var(--plank-text-caption);
+  line-height: var(--plank-line-body);
+}
+
+/* Color */
+.textTone {
+  color: var(--plank-color-text);
+}
+
+.mutedTone {
+  color: var(--plank-color-text-muted);
+}
+
+.dangerTone {
+  color: var(--plank-color-danger);
+}
+
+.brandTone {
+  color: var(--plank-color-primary);
+  font-weight: 600;
+}
+
+.brandFill {
+  background: var(--plank-color-primary);
+}
+
+/* App header */
+.appBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.appBarPaint {
+  background: var(--plank-color-surface);
+  color: var(--plank-color-text);
+}
+
+.appBarSpace {
+  gap: var(--plank-space-2) var(--plank-space-4);
+  padding: var(--plank-space-2) var(--plank-space-4);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--plank-space-2);
+  font-weight: 600;
+}
+
+.logoMark {
+  inline-size: var(--plank-space-4);
+  block-size: var(--plank-space-4);
+  border-radius: var(--plank-space-1);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  list-style: none;
+}
+
+.navItem {
+  padding-block: var(--plank-space-1);
+  border-block-end: 2px solid transparent;
+}
+
+.navCurrent {
+  border-color: var(--plank-color-primary);
+  font-weight: 600;
+}
+
+/* Spacing */
+.content {
+  display: grid;
+  gap: var(--plank-space-4);
+  padding: var(--plank-space-4);
+
+  /* Leaves room for the toast. */
+  padding-block-end: calc(2 * var(--plank-space-8));
+}
+
+.titleGroup {
+  display: grid;
+  gap: var(--plank-space-1);
+}
+
+.row {
+  gap: var(--plank-space-2) var(--plank-space-4);
+}
+
+.wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.withIcon {
+  display: flex;
+  align-items: center;
+  gap: var(--plank-space-2);
+}
+
+/* Button */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--plank-space-2);
+  border: 1px solid transparent;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.buttonShape {
+  padding: var(--plank-space-2) var(--plank-space-4);
+  border-radius: var(--plank-radius);
+  font-size: var(--plank-text-caption);
+  font-weight: 600;
+  line-height: var(--plank-line-tight);
+}
+
+.small {
+  padding: var(--plank-space-1) var(--plank-space-2);
+}
+
+.primary {
+  background: var(--plank-color-primary);
+  color: var(--plank-color-on-primary);
+}
+
+.secondary {
+  border-color: var(--plank-color-border);
+  background: var(--plank-color-bg);
+  color: var(--plank-color-text);
+}
+
+.danger {
+  border-color: var(--plank-color-danger);
+  background: transparent;
+  color: var(--plank-color-danger);
+}
+
+.loading {
+  border-color: var(--plank-color-border);
+  background: var(--plank-color-surface);
+  color: var(--plank-color-text-muted);
+}
+
+/* Field */
+.field {
+  display: grid;
+  justify-items: start;
+}
+
+.fieldGap {
+  gap: var(--plank-space-1);
+}
+
+.input {
+  inline-size: 100%;
+  min-inline-size: 0;
+  border-width: 1px;
+  border-style: solid;
+  font-family: inherit;
+}
+
+.inputPaint {
+  border-color: var(--plank-color-border);
+  background: var(--plank-color-bg);
+  color: var(--plank-color-text);
+}
+
+.inputSpace {
+  padding: var(--plank-space-2);
+  border-radius: var(--plank-radius);
+}
+
+.inputError {
+  border-color: var(--plank-color-danger);
+}
+
+.focused {
+  outline: 2px solid var(--plank-color-primary);
+  outline-offset: 2px;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--plank-space-1);
+  white-space: nowrap;
+}
+
+/* Search */
+.search {
+  display: flex;
+  align-items: center;
+  flex: 1 1 10rem;
+  min-inline-size: 0;
+  border-width: 1px;
+  border-style: solid;
+}
+
+.searchShape {
+  gap: var(--plank-space-2);
+  padding: var(--plank-space-1) var(--plank-space-2);
+  border-radius: var(--plank-radius);
+}
+
+.searchInput {
+  flex: 1;
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+}
+
+.searchInput::placeholder {
+  color: inherit;
+  opacity: 1;
+}
+
+/* Messages */
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--plank-space-1) var(--plank-space-4);
+  padding: var(--plank-space-2) var(--plank-space-4);
+  border-inline-start: var(--plank-space-1) solid var(--plank-color-primary);
+  background: var(--plank-color-surface);
+  color: var(--plank-color-text);
+}
+
+.toast {
+  position: absolute;
+  inset-block-end: var(--plank-space-4);
+  inset-inline-end: var(--plank-space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--plank-space-2);
+  padding: var(--plank-space-2) var(--plank-space-4);
+  border-radius: var(--plank-radius);
+  background: var(--plank-color-text);
+  color: var(--plank-color-bg);
+}

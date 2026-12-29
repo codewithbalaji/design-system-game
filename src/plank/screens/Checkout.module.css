@@ -1,0 +1,30 @@
+.legend {
+  padding: 0;
+  margin-block-end: var(--plank-space-2);
+}
+
+.plan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.planPaint {
+  border: 1px solid var(--plank-color-border);
+  border-radius: var(--plank-radius);
+}
+
+.planSpace {
+  gap: var(--plank-space-2);
+  padding: var(--plank-space-2) var(--plank-space-4);
+}
+
+.selected {
+  outline: 2px solid var(--plank-color-primary);
+  outline-offset: -1px;
+  background: var(--plank-color-surface);
+}
+
+.price {
+  margin-inline-start: auto;
+}

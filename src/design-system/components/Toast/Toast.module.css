@@ -1,0 +1,71 @@
+.viewport {
+  position: fixed;
+  z-index: 20;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  display: grid;
+  gap: var(--ds-space-3);
+  inline-size: min(100%, 26rem);
+  padding: var(--ds-space-4);
+  list-style: none;
+}
+
+/* Without toasts it must not cover anything. */
+.viewport:empty {
+  padding: 0;
+}
+
+.root {
+  --tone: var(--ds-color-text);
+
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ds-space-3);
+  padding: var(--ds-space-4);
+  border: var(--ds-border-width) solid var(--tone);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-color-surface);
+  color: var(--ds-color-text);
+  box-shadow: 0 var(--ds-space-1) var(--ds-space-6)
+    color-mix(in srgb, var(--ds-color-surface-sunken) 80%, transparent);
+  animation: rise var(--ds-duration-slow) var(--ds-ease);
+}
+
+.root[data-swipe="move"] {
+  translate: var(--radix-toast-swipe-move-x);
+}
+
+.success {
+  --tone: var(--ds-color-success);
+}
+
+.danger {
+  --tone: var(--ds-color-danger);
+}
+
+.icon {
+  color: var(--tone);
+}
+
+.body {
+  flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: break-word;
+}
+
+.title {
+  font-weight: var(--ds-weight-strong);
+}
+
+/* Lines the 44px button up with the first line of text. */
+.dismiss {
+  margin: calc(-1 * var(--ds-space-3));
+  margin-inline-start: 0;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--ds-space-4);
+  }
+}

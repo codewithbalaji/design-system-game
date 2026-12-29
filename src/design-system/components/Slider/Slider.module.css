@@ -1,0 +1,117 @@
+.root {
+  --thumb: 1.75rem;
+  --track: 0.75rem;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: var(--ds-space-3);
+}
+
+.label {
+  font-weight: var(--ds-weight-strong);
+  overflow-wrap: anywhere;
+}
+
+.value {
+  font-variant-numeric: tabular-nums;
+}
+
+.input {
+  grid-column: 1 / -1;
+  appearance: none;
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: var(--ds-touch-target);
+  margin: 0;
+  border-radius: var(--ds-radius-sm);
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+/* The handle shows focus. */
+.input:focus-visible {
+  outline: none;
+}
+
+/* The two engines need separate rules: one unknown selector drops the whole list. */
+.input::-webkit-slider-runnable-track {
+  block-size: var(--track);
+  border: var(--ds-border-width) solid var(--ds-color-edge);
+  border-radius: var(--ds-radius-full);
+  background: linear-gradient(
+      to right,
+      var(--ds-color-edge)
+        calc(var(--thumb) / 2 + var(--filled) * (100% - var(--thumb))),
+      transparent 0
+    )
+    var(--ds-color-surface);
+}
+
+.input::-moz-range-track {
+  box-sizing: border-box;
+  block-size: var(--track);
+  border: var(--ds-border-width) solid var(--ds-color-edge);
+  border-radius: var(--ds-radius-full);
+  background: linear-gradient(
+      to right,
+      var(--ds-color-edge)
+        calc(var(--thumb) / 2 + var(--filled) * (100% - var(--thumb))),
+      transparent 0
+    )
+    var(--ds-color-surface);
+}
+
+.input::-webkit-slider-thumb {
+  appearance: none;
+  inline-size: var(--thumb);
+  block-size: var(--thumb);
+  margin-block-start: calc(
+    (var(--track) - var(--thumb)) / 2 - var(--ds-border-width)
+  );
+  border: var(--ds-border-width) solid var(--ds-color-edge);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-color-accent);
+  box-shadow: 0 var(--ds-edge) 0 var(--ds-color-edge);
+}
+
+.input::-moz-range-thumb {
+  box-sizing: border-box;
+  inline-size: var(--thumb);
+  block-size: var(--thumb);
+  border: var(--ds-border-width) solid var(--ds-color-edge);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-color-accent);
+  box-shadow: 0 var(--ds-edge) 0 var(--ds-color-edge);
+}
+
+.input:focus-visible::-webkit-slider-thumb {
+  outline: 3px solid var(--ds-color-focus);
+  outline-offset: calc(var(--ds-edge) + 1px);
+}
+
+.input:focus-visible::-moz-range-thumb {
+  outline: 3px solid var(--ds-color-focus);
+  outline-offset: calc(var(--ds-edge) + 1px);
+}
+
+.root:has(.input:disabled) {
+  color: var(--ds-color-text-muted);
+}
+
+.input:disabled {
+  cursor: not-allowed;
+}
+
+.input:disabled::-webkit-slider-thumb {
+  border: var(--ds-border-width) dashed var(--ds-color-border);
+  background: var(--ds-color-surface);
+  box-shadow: none;
+}
+
+.input:disabled::-moz-range-thumb {
+  border: var(--ds-border-width) dashed var(--ds-color-border);
+  background: var(--ds-color-surface);
+  box-shadow: none;
+}

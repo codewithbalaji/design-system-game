@@ -1,0 +1,22 @@
+.switchRow {
+  display: flex;
+  align-items: center;
+  gap: var(--plank-space-2);
+}
+
+.switch {
+  flex: none;
+  inline-size: var(--plank-space-8);
+  padding: 2px;
+  border: 1px solid var(--plank-color-border);
+  border-radius: var(--plank-radius-full);
+  background: var(--plank-color-bg);
+}
+
+.thumb {
+  display: block;
+  inline-size: calc(var(--plank-space-4) - 4px);
+  block-size: calc(var(--plank-space-4) - 4px);
+  border-radius: var(--plank-radius-full);
+  background: var(--plank-color-border);
+}

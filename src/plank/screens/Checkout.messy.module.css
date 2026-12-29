@@ -1,0 +1,29 @@
+.paint1 {
+  border: 1px solid #d1d5db;
+}
+
+.paint2 {
+  border-radius: 14px;
+  background: var(--plank-color-surface);
+}
+
+.paint3 {
+  border-block-end: 2px dotted #7c3aed;
+}
+
+.space1 {
+  gap: 5px;
+  padding: 13px 8px 9px;
+}
+
+.space2 {
+  gap: 14px;
+  margin-inline-end: 9px;
+  padding: 5px 13px;
+}
+
+.space3 {
+  gap: 7px;
+  margin-inline-start: 7px;
+  padding: 11px 5px;
+}

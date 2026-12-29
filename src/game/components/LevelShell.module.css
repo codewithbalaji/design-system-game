@@ -1,0 +1,49 @@
+.root,
+.header,
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.root {
+  gap: var(--ds-space-6);
+  scroll-margin-block-start: var(--ds-space-4);
+}
+
+.header {
+  gap: var(--ds-space-2);
+}
+
+.exit {
+  justify-self: start;
+  margin-inline-start: calc(-1 * var(--ds-space-3));
+}
+
+.title {
+  font-size: var(--ds-text-xl);
+}
+
+.stage {
+  gap: var(--ds-space-4);
+}
+
+.heading {
+  justify-self: start;
+  font-size: var(--ds-text-lg);
+}
+
+.skip {
+  justify-self: start;
+  margin-inline-start: calc(-1 * var(--ds-space-4));
+}
+
+.outro {
+  display: grid;
+  justify-items: start;
+  gap: var(--ds-space-4);
+  max-inline-size: var(--ds-measure);
+}
+
+.outroText {
+  font-size: var(--ds-text-lg);
+}

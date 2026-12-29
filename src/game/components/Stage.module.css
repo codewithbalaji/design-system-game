@@ -1,0 +1,13 @@
+.root {
+  min-inline-size: 0;
+  padding: var(--ds-space-2);
+  border: var(--ds-border-width) solid var(--ds-color-edge);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-color-surface-sunken);
+}
+
+@media (width >= 900px) {
+  .root {
+    padding: var(--ds-space-4);
+  }
+}

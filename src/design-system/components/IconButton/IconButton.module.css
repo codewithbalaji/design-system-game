@@ -1,0 +1,74 @@
+.root {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--ds-touch-target);
+  block-size: var(--ds-touch-target);
+  padding: 0;
+  border: var(--ds-border-width) solid transparent;
+  border-radius: var(--ds-radius-md);
+  background: transparent;
+  color: var(--ds-color-text);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    translate var(--ds-duration-fast) var(--ds-ease),
+    box-shadow var(--ds-duration-fast) var(--ds-ease),
+    background-color var(--ds-duration-fast) var(--ds-ease);
+}
+
+.secondary {
+  border-color: var(--ds-color-edge);
+  background: var(--ds-color-surface);
+  box-shadow: 0 var(--ds-edge) 0 var(--ds-color-edge);
+}
+
+/* Keeps the pointer on target while the button moves down. See Button. */
+.secondary::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * (var(--ds-edge) + var(--ds-border-width)))
+    calc(-1 * var(--ds-border-width));
+}
+
+.secondary:focus-visible {
+  outline-offset: calc(var(--ds-edge) + 2px);
+}
+
+@media (hover: hover) {
+  .root:hover {
+    background: var(--ds-color-surface-sunken);
+  }
+
+  .secondary:hover {
+    translate: 0 -1px;
+    box-shadow: 0 calc(var(--ds-edge) + 1px) 0 var(--ds-color-edge);
+  }
+
+  .secondary:hover::after {
+    inset-block-end: calc(-1 * (var(--ds-edge) + var(--ds-border-width) + 1px));
+  }
+}
+
+.root:active {
+  translate: 0 1px;
+  background: var(--ds-color-surface-sunken);
+}
+
+.secondary:active {
+  translate: 0 var(--ds-edge);
+  box-shadow: 0 0 0 var(--ds-color-edge);
+}
+
+.root:disabled {
+  translate: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ds-color-text-muted);
+  cursor: not-allowed;
+}
+
+.secondary:disabled {
+  border: var(--ds-border-width) dashed var(--ds-color-border);
+}

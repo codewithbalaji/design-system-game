@@ -1,0 +1,32 @@
+/* Buttons that teams made on their own. Hardcoded on purpose. */
+.own0,
+.own1,
+.own2,
+.own3 {
+  padding: 5px 9px;
+  font-size: 13px;
+}
+
+.own0 {
+  border-radius: 999px;
+  background: #6d28d9;
+  color: #ffffff;
+}
+
+.own1 {
+  border: 2px solid #374151;
+  color: #111827;
+  font-family: Georgia, serif;
+}
+
+.own2 {
+  background: #0f766e;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.own3 {
+  border-block-end: 3px solid #b45309;
+  background: #fef3c7;
+  color: #78350f;
+}

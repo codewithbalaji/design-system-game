@@ -1,0 +1,36 @@
+.root {
+  position: relative;
+  display: inline-flex;
+}
+
+.moving {
+  animation: spin 1s linear infinite;
+}
+
+.still {
+  display: none;
+}
+
+:root[data-reduced-motion="on"] .moving {
+  display: none;
+}
+
+:root[data-reduced-motion="on"] .still {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moving {
+    display: none;
+  }
+
+  .still {
+    display: block;
+  }
+}
+
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
+}

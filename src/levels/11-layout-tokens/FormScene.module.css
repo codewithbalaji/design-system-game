@@ -1,0 +1,56 @@
+.window {
+  padding: var(--plank-space-4);
+  border: 1px solid var(--plank-color-border);
+  border-radius: var(--plank-radius);
+}
+
+.card {
+  border-radius: var(--plank-radius);
+  background: var(--plank-color-surface);
+}
+
+.heading {
+  font-size: var(--plank-text-heading);
+  font-weight: 600;
+  line-height: var(--plank-line-tight);
+}
+
+.label {
+  font-size: var(--plank-text-caption);
+  line-height: var(--plank-line-tight);
+}
+
+.input {
+  padding: var(--plank-space-2);
+  border: 1px solid var(--plank-color-border);
+  border-radius: var(--plank-radius);
+  background: var(--plank-color-bg);
+}
+
+.gap {
+  position: relative;
+}
+
+.shown {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--plank-color-primary) 0 2px,
+    transparent 2px 6px
+  );
+}
+
+/* On the right, where the form is empty, so it never hides a label. */
+.size {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 0;
+  z-index: 1;
+  translate: 0 -50%;
+  padding-inline: var(--plank-space-1);
+  border-radius: var(--plank-space-1);
+  background: var(--plank-color-primary);
+  color: var(--plank-color-on-primary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: var(--plank-line-tight);
+}

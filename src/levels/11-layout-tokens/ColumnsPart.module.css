@@ -1,0 +1,112 @@
+.scene,
+.preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-4);
+}
+
+.preview {
+  gap: var(--ds-space-2);
+}
+
+.status {
+  font-weight: var(--ds-weight-strong);
+}
+
+.progress,
+.note {
+  color: var(--ds-color-text-muted);
+  font-size: var(--ds-text-sm);
+}
+
+/* A fixed height, so the page stays still while the slider moves. */
+.room {
+  overflow: clip;
+  block-size: 16rem;
+}
+
+@media (width >= 900px) {
+  .room {
+    block-size: 21rem;
+  }
+}
+
+.frame {
+  transform-origin: 0 0;
+}
+
+.window {
+  overflow: clip;
+  block-size: 100%;
+  border: 1px solid var(--plank-color-border);
+  border-radius: var(--plank-radius);
+}
+
+/* Inside, because container queries leave out the padding of the container. */
+.page {
+  padding: var(--plank-space-4);
+}
+
+.title {
+  margin-block-end: var(--plank-space-4);
+  font-size: var(--plank-text-title);
+  font-weight: 600;
+  line-height: var(--plank-line-tight);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--phone), minmax(0, 1fr));
+  gap: var(--plank-space-4);
+  list-style: none;
+}
+
+/* 600px and 1000px, minus the border on both sides. */
+@container plank (min-width: 598px) {
+  .grid {
+    grid-template-columns: repeat(var(--tablet), minmax(0, 1fr));
+  }
+}
+
+@container plank (min-width: 998px) {
+  .grid {
+    grid-template-columns: repeat(var(--desktop), minmax(0, 1fr));
+  }
+}
+
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  justify-items: start;
+  gap: var(--plank-space-2);
+  padding: var(--plank-space-4);
+  border-radius: var(--plank-radius);
+  background: var(--plank-color-surface);
+}
+
+.name {
+  font-size: var(--plank-text-heading);
+  font-weight: 600;
+  line-height: var(--plank-line-tight);
+}
+
+.due {
+  color: var(--plank-color-text-muted);
+  font-size: var(--plank-text-caption);
+}
+
+.buttons {
+  display: flex;
+  gap: var(--plank-space-2);
+}
+
+.button {
+  padding: var(--plank-space-2) var(--plank-space-4);
+  border-radius: var(--plank-radius);
+  background: var(--plank-color-primary);
+  color: var(--plank-color-on-primary);
+  font-size: var(--plank-text-caption);
+  font-weight: 600;
+  white-space: nowrap;
+}

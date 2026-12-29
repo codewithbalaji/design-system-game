@@ -1,0 +1,12 @@
+{
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  // The default address becomes <name>.<account>.workers.dev.
+  "name": "design-system-game",
+  "compatibility_date": "2026-12-01",
+  // Static files only, no server code.
+  "assets": {
+    "directory": "./dist",
+    // Addresses such as /level/3 get index.html, and the game picks the page.
+    "not_found_handling": "single-page-application",
+  },
+}

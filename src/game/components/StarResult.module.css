@@ -1,0 +1,32 @@
+.root {
+  display: grid;
+  justify-items: start;
+  gap: var(--ds-space-3);
+}
+
+.title {
+  font-size: var(--ds-text-md);
+}
+
+.stars svg {
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  animation: reveal var(--ds-duration-slow) var(--ds-ease) backwards;
+}
+
+.stars svg:nth-child(2) {
+  animation-delay: var(--ds-duration-fast);
+}
+
+.stars svg:nth-child(3) {
+  animation-delay: calc(2 * var(--ds-duration-fast));
+}
+
+/* Durations are 0 with reduced motion, so the end state shows directly. */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    scale: 0.5;
+    rotate: -30deg;
+  }
+}

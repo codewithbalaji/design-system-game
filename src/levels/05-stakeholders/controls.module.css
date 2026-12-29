@@ -1,0 +1,119 @@
+.stack,
+.people {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-3);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-3);
+}
+
+.legend {
+  font-weight: var(--ds-weight-strong);
+}
+
+.muted {
+  color: var(--ds-color-text-muted);
+  font-size: var(--ds-text-sm);
+  font-weight: var(--ds-weight-regular);
+}
+
+/* A box with a check mark, so a choice doesn't rely on color. */
+.mark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  border: var(--ds-border-width) solid currentcolor;
+  border-radius: var(--ds-radius-sm);
+}
+
+.toggle > span {
+  inline-size: 100%;
+  justify-content: start;
+  text-align: start;
+}
+
+.toggle[aria-pressed="true"] {
+  background: var(--ds-color-surface-sunken);
+}
+
+.role[aria-pressed="true"] {
+  translate: 0 var(--ds-edge);
+  outline: var(--ds-border-width) solid var(--ds-color-edge);
+  background: var(--ds-color-surface-sunken);
+  box-shadow: none;
+}
+
+.role[aria-pressed="true"]:focus-visible {
+  outline: 3px solid var(--ds-color-focus);
+}
+
+.defects {
+  display: grid;
+  gap: var(--ds-space-2);
+  list-style: none;
+}
+
+.defects li {
+  display: flex;
+  align-items: start;
+  gap: var(--ds-space-2);
+}
+
+.defects svg {
+  flex: none;
+  margin-block-start: 0.2rem;
+}
+
+.person {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-3);
+}
+
+.personText {
+  flex: 1 1 4rem;
+  min-inline-size: 0;
+}
+
+.seats {
+  display: grid;
+  gap: var(--ds-space-3);
+  padding: var(--ds-space-2);
+}
+
+.seatList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+  gap: var(--ds-space-3);
+  list-style: none;
+}
+
+.seat {
+  display: grid;
+  place-items: center;
+  min-block-size: 5rem;
+  padding: var(--ds-space-2);
+  border: var(--ds-border-width) dashed var(--ds-color-border);
+  border-radius: var(--ds-radius-md);
+  text-align: center;
+}
+
+.seat[data-taken="true"] {
+  border: var(--ds-border-width) solid var(--ds-color-edge);
+  background: var(--ds-color-surface);
+  font-weight: var(--ds-weight-strong);
+}
+
+.roleCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--ds-space-3);
+  list-style: none;
+}

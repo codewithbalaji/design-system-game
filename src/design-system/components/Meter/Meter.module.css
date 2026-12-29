@@ -1,0 +1,39 @@
+.root {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--ds-space-1) var(--ds-space-3);
+  align-items: end;
+  font-size: var(--ds-text-sm);
+  font-weight: var(--ds-weight-strong);
+}
+
+.number {
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  grid-column: 1 / -1;
+  block-size: 1rem;
+  overflow: hidden;
+  border: var(--ds-border-width) solid var(--ds-color-edge);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-color-surface-sunken);
+}
+
+/* The end line marks the value without relying on the fill color. */
+.fill {
+  position: relative;
+  block-size: 100%;
+  overflow: hidden;
+  background: var(--ds-color-accent);
+  transition: inline-size var(--ds-duration-slow) var(--ds-ease);
+}
+
+.fill::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: var(--ds-border-width);
+  background: var(--ds-color-edge);
+}

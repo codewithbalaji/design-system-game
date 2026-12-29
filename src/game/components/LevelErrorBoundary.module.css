@@ -1,0 +1,16 @@
+.root {
+  display: grid;
+  justify-items: start;
+  gap: var(--ds-space-4);
+  max-inline-size: var(--ds-measure);
+}
+
+.title {
+  font-size: var(--ds-text-xl);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-4);
+}

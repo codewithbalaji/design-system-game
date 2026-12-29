@@ -1,0 +1,31 @@
+.root {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  border: var(--ds-border-width) solid var(--ds-color-edge);
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-color-surface-sunken);
+  color: var(--ds-color-text);
+  font-family: var(--ds-font-heading);
+  font-weight: var(--ds-weight-heading);
+  line-height: 1;
+  user-select: none;
+}
+
+.sm {
+  inline-size: 2rem;
+  block-size: 2rem;
+  font-size: var(--ds-text-sm);
+}
+
+.md {
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  font-size: var(--ds-text-md);
+}
+
+.lg {
+  inline-size: 4rem;
+  block-size: 4rem;
+  font-size: var(--ds-text-lg);
+}

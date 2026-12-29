@@ -1,0 +1,138 @@
+.entry {
+  display: grid;
+  align-content: start;
+  gap: var(--ds-space-3);
+  min-width: 0;
+  scroll-margin-block-start: var(--ds-space-4);
+}
+
+.entry p,
+.entry dd,
+.points {
+  max-width: var(--ds-measure);
+  overflow-wrap: anywhere;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-2) var(--ds-space-3);
+}
+
+.header h3 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--ds-text-lg);
+}
+
+.header h3:focus-visible {
+  outline-offset: 6px;
+}
+
+.demo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-3);
+  min-width: 0;
+  padding: var(--ds-space-4);
+  background: var(--ds-color-bg);
+  border: var(--ds-border-width) dashed var(--ds-color-border);
+  border-radius: var(--ds-radius-sm);
+}
+
+.advice {
+  display: grid;
+  gap: var(--ds-space-3);
+}
+
+@media (width >= 560px) {
+  .advice {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--ds-space-6);
+  }
+}
+
+.advice dt {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  font-weight: var(--ds-weight-strong);
+}
+
+.details summary {
+  display: list-item;
+  width: fit-content;
+  min-height: var(--ds-touch-target);
+  padding-block: var(--ds-space-2);
+  font-weight: var(--ds-weight-strong);
+  cursor: pointer;
+}
+
+.details summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.more {
+  display: grid;
+  gap: var(--ds-space-1);
+}
+
+.more h4 {
+  margin: 0;
+  font-size: var(--ds-text-md);
+}
+
+.more h4:not(:first-child) {
+  margin-block-start: var(--ds-space-3);
+}
+
+.points {
+  display: grid;
+  gap: var(--ds-space-1);
+  padding-inline-start: var(--ds-space-6);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--ds-space-4);
+  list-style: none;
+}
+
+.links a,
+.locked {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  min-width: var(--ds-touch-target);
+  min-height: var(--ds-touch-target);
+}
+
+.links a {
+  color: inherit;
+  text-underline-offset: 0.25em;
+}
+
+.levels a {
+  color: var(--ds-color-text);
+}
+
+.links a:hover {
+  text-decoration-thickness: 3px;
+}
+
+.levels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--ds-space-3);
+  border-block-start: var(--ds-border-width) solid var(--ds-color-border-subtle);
+}
+
+.levels,
+.locked {
+  color: var(--ds-color-text-muted);
+}

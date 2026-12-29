@@ -1,0 +1,125 @@
+/* The 11 button styles that the audit finds, and the harm done by bad fixes. */
+.create {
+  padding: 9px 16px;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.invite {
+  padding: 7px 22px;
+  border-radius: 99px;
+  background: #1e40af;
+  color: #ffffff;
+  font-size: 15px;
+}
+
+.save {
+  padding: 11px 13px;
+  border-radius: 0;
+  background: #0000ff;
+  color: #ffffff;
+  font-size: 16px;
+}
+
+.send {
+  padding: 8px 18px;
+  border-radius: 12px;
+  background: #0369a1;
+  color: #ffffff;
+  font-size: 14px;
+  box-shadow: 0 4px 6px #00000066;
+}
+
+.upgrade {
+  padding: 10px 15px;
+  border-radius: 3px;
+  background: #1d4ed8;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.cancel {
+  padding: 9px 15px;
+  border-radius: 5px;
+  background: #d1d5db;
+  color: #111827;
+  font-size: 14px;
+}
+
+.back {
+  padding: 7px 19px;
+  border: 1px solid #9ca3af;
+  border-radius: 99px;
+  background: #ffffff;
+  color: #4b5563;
+  font-size: 14px;
+}
+
+.export {
+  padding: 6px 13px;
+  border: 3px solid #1f2937;
+  background: #ffffff;
+  color: #1f2937;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.delete {
+  padding: 9px 16px;
+  border-radius: 6px;
+  background: #b91c1c;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.open {
+  padding: 1px 7px;
+  border: 1px solid #9ca3af;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #374151;
+  font-size: 12px;
+}
+
+.pay {
+  padding: 10px 24px;
+  border-radius: 8px;
+  background: #15803d;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Struggle: one size for all, too big for a table. */
+.merged {
+  padding: 13px 26px;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* The German label */
+.fixedWidth[data-fix] {
+  inline-size: 7rem;
+  padding-inline: 0;
+}
+
+.fixedWidth[data-fix="shrink"] {
+  font-size: 9px;
+}
+
+.fixedWidth[data-fix="cut"] {
+  display: block;
+  padding-inline: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

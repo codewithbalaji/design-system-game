@@ -1,0 +1,39 @@
+.root {
+  display: grid;
+  justify-items: center;
+  gap: var(--plank-space-2);
+  padding: var(--plank-space-6) var(--plank-space-4);
+  border: 1px solid var(--plank-color-border);
+  border-radius: var(--plank-radius);
+  text-align: center;
+}
+
+.uses {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--plank-space-2);
+  inline-size: 100%;
+  list-style: none;
+}
+
+.use {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  justify-items: center;
+  gap: var(--plank-space-2);
+}
+
+.place {
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  min-block-size: 4.5rem;
+  padding: var(--plank-space-2);
+  border-radius: var(--plank-radius);
+  font-weight: 600;
+  line-height: var(--plank-line-tight);
+}
+
+.description {
+  color: var(--plank-color-text-muted);
+}

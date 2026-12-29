@@ -1,0 +1,23 @@
+.tasks {
+  display: grid;
+  gap: var(--plank-space-2);
+  list-style: none;
+}
+
+.taskPaint {
+  border-radius: var(--plank-radius);
+  background: var(--plank-color-surface);
+}
+
+.taskSpace {
+  display: grid;
+  gap: var(--plank-space-1);
+  padding: var(--plank-space-2) var(--plank-space-4);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--plank-space-1) var(--plank-space-4);
+}

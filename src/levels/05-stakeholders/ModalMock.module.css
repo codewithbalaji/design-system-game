@@ -1,0 +1,112 @@
+.figure {
+  position: relative;
+  min-inline-size: 0;
+}
+
+.window {
+  overflow: clip;
+  border: 1px solid var(--plank-color-border);
+  border-radius: var(--plank-radius);
+  font-size: var(--plank-text-caption);
+}
+
+.page,
+.modal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--plank-space-2);
+}
+
+.page {
+  padding: var(--plank-space-4);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--plank-space-2);
+}
+
+.link {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--plank-space-2);
+}
+
+.overlay {
+  display: grid;
+  place-items: center;
+  padding: var(--plank-space-6) var(--plank-space-4);
+  background: var(--plank-color-border);
+}
+
+.modal {
+  inline-size: 100%;
+  max-inline-size: 22rem;
+  padding: var(--plank-space-4);
+  border: 2px solid var(--plank-color-border);
+  border-radius: var(--plank-radius);
+  background: var(--plank-color-bg);
+}
+
+.title {
+  font-size: var(--plank-text-heading);
+  line-height: var(--plank-line-tight);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: var(--plank-space-2);
+  margin-block-start: var(--plank-space-2);
+}
+
+.button {
+  padding: var(--plank-space-2) var(--plank-space-4);
+  border-radius: var(--plank-radius);
+  font-weight: 600;
+}
+
+.keep {
+  border: 1px solid var(--plank-color-border);
+}
+
+.remove {
+  background: var(--plank-color-danger);
+  color: var(--plank-color-on-primary);
+}
+
+.focused {
+  outline: 3px solid var(--plank-color-primary);
+  outline-offset: 2px;
+}
+
+.focusFlag,
+.file,
+.note {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--plank-space-1);
+  padding-inline: var(--plank-space-2);
+  border-radius: var(--plank-space-1);
+  background: var(--plank-color-text);
+  color: var(--plank-color-bg);
+  font-weight: 600;
+}
+
+.request {
+  display: flex;
+  gap: var(--plank-space-2);
+  padding: var(--plank-space-4);
+  border-block-start: 2px dashed var(--plank-color-danger);
+  color: var(--plank-color-danger);
+}
+
+.request svg {
+  flex: none;
+}

@@ -1,0 +1,8 @@
+.message {
+  display: grid;
+  gap: var(--ds-space-4);
+}
+
+.message > button {
+  justify-self: start;
+}

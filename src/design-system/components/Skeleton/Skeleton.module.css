@@ -1,0 +1,39 @@
+.root {
+  display: block;
+  max-inline-size: 100%;
+  background: var(--ds-color-border-subtle);
+  animation: pulse 1.6s ease-in-out infinite alternate;
+}
+
+.text {
+  height: 0.75em;
+  margin-block: calc((1lh - 0.75em) / 2);
+  border-radius: var(--ds-radius-sm);
+}
+
+.block {
+  height: 6rem;
+  border-radius: var(--ds-radius-md);
+}
+
+.circle {
+  width: 3rem;
+  aspect-ratio: 1;
+  border-radius: var(--ds-radius-full);
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    animation: none;
+  }
+}
+
+:root[data-reduced-motion="on"] .root {
+  animation: none;
+}
