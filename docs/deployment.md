@@ -1,23 +1,21 @@
 # Deployment
 
 The game is a folder of static files. It needs no server code, database or secrets.
-The repo is set up for Cloudflare Workers static assets. Nothing has been deployed: the owner connects the account and decides when.
+The repo is set up for Cloudflare Workers static assets. The owner hosts it at https://design-system-game.bkads.in.
 
 | File              | Does                                                                              |
 | ----------------- | --------------------------------------------------------------------------------- |
 | `wrangler.jsonc`  | Uploads `dist`, and answers addresses such as `/level/3` with `index.html`        |
 | `public/_headers` | Security and caching headers. Copied into `dist`, read by Cloudflare, not visible |
 
-## Before the first release
+## Before a release
 
-- Choose a licence and add `LICENSE` ([decision 2](decisions.md)).
-- Set the public address, as below.
 - Open every external link once: they are in `REAL_SYSTEMS` in `src/app/config.ts`, in the Handbook and in the README.
 - Run `pnpm check` and `pnpm test:e2e`.
 
 ## Set the public address
 
-Link previews and the sitemap need the full address of the site. It is set in one place, and is `null` until there is one.
+Link previews and the sitemap need the full address of the site. It is set in one place. To change it, or to host your own copy:
 
 1. Set `SITE_URL` in `src/app/config.ts`, for example `"https://play.example.com"`. No slash at the end.
 2. Run `pnpm exec vitest run src/app/siteFiles.test.ts -u`. It rewrites the address in `index.html`, `public/robots.txt` and `public/sitemap.xml`.

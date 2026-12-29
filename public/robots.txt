@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://design-system-game.bkads.in/sitemap.xml
