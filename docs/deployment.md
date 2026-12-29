@@ -60,6 +60,13 @@ Once the site has run on HTTPS for a while, turn on HSTS in Cloudflare. It isn't
 
 Another host works too, if it serves `index.html` for unknown paths and sends the same headers.
 
+## Cloudflare settings to check
+
+Cloudflare can add things to a site that the game doesn't want:
+
+- **Web Analytics:** turn off the automatic setup for this site. It adds a script from `static.cloudflareinsights.com`. The README promises no analytics. The Content Security Policy blocks the script, but every page then logs an error in the console.
+- **Managed robots.txt:** it adds rules above the ones in `public/robots.txt`. Make sure that search engines stay allowed.
+
 ## After a deploy
 
 1. Open `/`, `/level/1` and `/handbook` directly by address.
